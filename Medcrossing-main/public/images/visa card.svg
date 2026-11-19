@@ -1,0 +1,6 @@
+
+<svg width="80" height="50" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="50" rx="4" fill="white"/>
+<rect x="1" y="1" width="78" height="48" rx="3" stroke="#E0E0E0"/>
+<text x="40" y="30" text-anchor="middle" fill="#1A1F71" font-family="Arial, sans-serif" font-size="12" font-weight="bold">VISA</text>
+</svg>

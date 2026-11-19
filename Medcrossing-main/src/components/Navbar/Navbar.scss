@@ -1,0 +1,312 @@
+// @font-face {
+//   font-family: "bahnschrift";
+//   src: url("/fonts/bahnschrift.ttf") format("truetype");
+// }
+
+// @font-face {
+//   font-family: "Gilroy-ExtraBold";
+//   src: url("/fonts/Gilroy-ExtraBold.ttf") format("truetype");
+// }
+
+// Navbar Wrapper
+.navbar-wrapper {
+  margin-top: 46px;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+
+  @media (max-width: 768px) {
+    margin-top: 25px;
+  }
+
+  @media (max-width: 480px) {
+    margin-top: 20px;
+  }
+
+  @media (max-width: 320px) {
+    margin-top: 15px;
+  }
+}
+
+// Custom Navbar Styles
+.custom-navbar {
+  padding: 0;
+  min-height: 47px;
+
+  .container {
+    max-width: 1180px;
+  }
+
+  // Logo Styles
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+
+    .nav-logo-img {
+      height: auto;
+      max-width: 200px;
+      width: auto;
+
+      @media (max-width: 768px) {
+        max-width: 160px;
+      }
+
+      @media (max-width: 480px) {
+        max-width: 140px;
+      }
+
+      @media (max-width: 320px) {
+        max-width: 120px;
+      }
+    }
+  }
+
+  // Navigation Links
+  .navbar-nav {
+    .nav-item {
+      margin: 0 15px;
+
+      .nav-link {
+        color: #000000 !important;
+        font-size: 16px;
+        font-family: "bahnschrift", sans-serif;
+        font-weight: 600;
+        padding: 8px 0;
+        transition: color 0.3s;
+
+        &:hover {
+          color: #8B1B1D !important;
+        }
+
+        @media (max-width: 991px) {
+          padding: 12px 0;
+          font-size: 16px;
+          border-bottom: 1px solid #f5f5f5;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  // Desktop Actions
+  .nav-actions {
+    gap: 14px;
+
+    .nav-contact-btn {
+      padding: 6px 12px;
+      border: 1px solid #8B1B1D;
+      border-radius: 10px;
+      color: #8B1B1D;
+      font-size: 16px;
+      font-family: "bahnschrift", sans-serif;
+      text-decoration: none;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #b0172f;
+        border-color: #b0172f;
+        color: #fff;
+      }
+    }
+
+    .login-btn {
+      background: transparent !important;
+      border: none !important;
+      font-size: 16px;
+      color: #000000 !important;
+      font-family: "bahnschrift", sans-serif;
+      padding: 6px 12px;
+      box-shadow: none !important;
+
+      &:hover {
+        color: #b0172f !important;
+        background: transparent !important;
+      }
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+
+    .appointment-btn {
+      padding: 6px 15px;
+      font-size: 16px;
+      border: 1px solid #8B1B1D !important;
+      background-color: transparent !important;
+      color: #000000 !important;
+      border-radius: 10px;
+      font-family: "bahnschrift", sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: none !important;
+
+      &:hover {
+        background-color: #b0172f !important;
+        color: white !important;
+        border-color: #b0172f !important;
+      }
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  // Mobile Actions
+  .nav-actions-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 0;
+    border-top: 1px solid #f5f5f5;
+    margin-top: 10px;
+
+    .login-btn-mobile {
+      background: transparent !important;
+      border: none !important;
+      color: #000000 !important;
+      font-family: "bahnschrift", sans-serif;
+      font-size: 16px;
+      padding: 12px 0;
+      text-align: center;
+      box-shadow: none !important;
+      border-bottom: 1px solid #f5f5f5 !important;
+
+      &:hover {
+        color: #b0172f !important;
+        background-color: #f9f9f9 !important;
+      }
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+
+    .appointment-btn-mobile {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: 1px solid #8B1B1D !important;
+      background-color: transparent !important;
+      color: #000000 !important;
+      border-radius: 10px;
+      font-family: "bahnschrift", sans-serif;
+      transition: all 0.3s ease;
+      align-self: center;
+      box-shadow: none !important;
+
+      &:hover {
+        background-color: #b0172f !important;
+        color: white !important;
+        border-color: #b0172f !important;
+        transform: translateY(-2px);
+      }
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  // Custom Toggle Button
+  .custom-toggler {
+    border: none !important;
+    padding: 8px;
+    background: none !important;
+    box-shadow: none !important;
+
+    &:focus {
+      box-shadow: none !important;
+    }
+
+    .hamburger {
+      width: 25px;
+      height: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: #000000;
+        transition: all 0.2s ease;
+        border-radius: 2px;
+        will-change: transform, opacity;
+
+        &:nth-child(1) {
+          transform-origin: top left;
+        }
+
+        &:nth-child(2) {
+          transform-origin: center;
+        }
+
+        &:nth-child(3) {
+          transform-origin: bottom left;
+        }
+      }
+
+      &.active {
+        span {
+          &:nth-child(1) {
+            transform: rotate(45deg) translate(3px, 3px);
+          }
+
+          &:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-25px);
+          }
+
+          &:nth-child(3) {
+                transform: rotate(-45deg) translate(-3px, 3px);
+          }
+        }
+      }
+
+      @media (max-width: 480px) {
+        width: 20px;
+        height: 16px;
+
+        span {
+          height: 2px;
+        }
+      }
+
+      @media (max-width: 320px) {
+        width: 18px;
+        height: 14px;
+      }
+    }
+  }
+
+  // Mobile Menu Collapse
+  .navbar-collapse {
+    @media (max-width: 991px) {
+      background-color: #ffffff;
+      border-radius: 10px;
+      margin-top: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// Hide default navbar toggler
+.navbar-toggler-icon {
+  display: none;
+}
+
+// Responsive adjustments
+@media (max-width: 991px) {
+  .custom-navbar {
+    .navbar-nav {
+      text-align: center;
+
+      .nav-item {
+        margin: 0;
+      }
+    }
+  }
+}

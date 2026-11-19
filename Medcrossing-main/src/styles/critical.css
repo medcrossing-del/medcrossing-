@@ -1,0 +1,100 @@
+/**
+ * Critical CSS for Above-the-Fold Content
+ * Load this inline in the <head> to improve FCP and LCP
+ */
+
+/* Critical font-face declarations */
+@font-face {
+  font-family: 'Gilroy-Regular';
+  src: url('/fonts/Gilroy-Regular.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gilroy-Bold';
+  src: url('/fonts/Gilroy-Bold.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Critical reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Gilroy-Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Critical hero section styles */
+.hero-section {
+  margin-top: 80px;
+  position: relative;
+  min-height: 600px;
+}
+
+.hero-heading {
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.hero-paragraph {
+  font-family: 'Gilroy-Regular', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+/* Critical navbar styles */
+.navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 991px) {
+  .home-page-active .navbar-wrapper {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .home-page-active {
+    padding-top: 75px !important;
+  }
+}
+
+/* Performance optimizations */
+.hero-section,
+.hero-flower-image,
+.find-doctor-form {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Loading skeleton for images */
+.image-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

@@ -1,0 +1,18 @@
+
+// Import globals first
+@import 'globals/fonts';
+@import 'globals/variables';
+@import 'globals/mixins';
+@import 'globals/utilities';
+
+// Import component styles
+@import 'components/navbar';
+@import 'components/footer';
+@import 'components/hero';
+@import 'components/home-articles';
+@import 'components/gradient-line';
+@import 'components/success-message';
+
+// Import page styles
+@import 'pages/homepage';
+@import 'pages/admin-dashboard';

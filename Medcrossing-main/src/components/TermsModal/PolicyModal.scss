@@ -1,0 +1,349 @@
+.policy-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(140, 24, 27, 0.1), rgba(0, 0, 0, 0.8));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.policy-modal {
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  border-radius: 20px;
+  box-shadow: 
+    0 20px 40px rgba(140, 24, 27, 0.15),
+    0 10px 25px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  border: 1px solid rgba(140, 24, 27, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalSlideIn {
+  0% {
+    transform: scale(0.8) translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.policy-modal-header {
+  background: linear-gradient(135deg, #8C181B 0%, #A61E23 50%, #B8252A 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: 'Gilroy-Bold', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    flex: 1;
+  }
+
+  .close-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    span {
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+      line-height: 1;
+    }
+  }
+}
+
+.policy-modal-content {
+  padding: 0;
+  flex: 1;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  min-height: 0;
+
+  /* Custom scrollbar */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8C181B, #A61E23);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #A61E23, #B8252A);
+  }
+}
+
+.policy-content {
+  padding: 2.5rem;
+
+  h3 {
+    margin: 0 0 2rem 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #8C181B;
+    font-family: 'Gilroy-Bold', sans-serif;
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid rgba(140, 24, 27, 0.1);
+  }
+}
+
+.policy-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 12px;
+  border: 1px solid rgba(140, 24, 27, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(140, 24, 27, 0.1);
+    transform: translateY(-2px);
+  }
+
+  h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #8C181B;
+    font-family: 'Gilroy-SemiBold', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: '▶';
+      font-size: 0.8rem;
+      color: #8C181B;
+    }
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    font-family: 'Gilroy-Regular', sans-serif;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &.emergency-notice {
+      background: linear-gradient(135deg, #fff5f5, #ffeaea);
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #8C181B;
+      color: #8C181B;
+      font-weight: 500;
+    }
+  }
+
+  ul, ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+    color: #333;
+
+    li {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      font-family: 'Gilroy-Regular', sans-serif;
+    }
+  }
+
+  ul li::marker {
+    color: #8C181B;
+  }
+
+  ol li::marker {
+    color: #8C181B;
+    font-weight: 600;
+  }
+}
+
+.policy-modal-footer {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(180deg, #fafbfc, #f5f7fa);
+  border-radius: 0 0 20px 20px;
+  border-top: 1px solid rgba(140, 24, 27, 0.1);
+  text-align: center;
+  flex-shrink: 0;
+
+  .close-btn {
+    background: linear-gradient(135deg, #8C181B 0%, #A61E23 50%, #B8252A 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Gilroy-SemiBold', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(140, 24, 27, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .policy-modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .policy-modal {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 16px;
+  }
+
+  .policy-modal-header {
+    padding: 1.5rem;
+    border-radius: 16px 16px 0 0;
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .close-button {
+      width: 35px;
+      height: 35px;
+
+      span {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .policy-content {
+    padding: 1.5rem;
+
+    h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .policy-section {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+
+    h4 {
+      font-size: 1.1rem;
+    }
+
+    p, li {
+      font-size: 0.95rem;
+    }
+  }
+
+  .policy-modal-footer {
+    padding: 1rem 1.5rem;
+
+    .close-btn {
+      padding: 0.7rem 1.5rem;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-modal {
+    border-radius: 12px;
+  }
+
+  .policy-modal-header {
+    padding: 1rem;
+    border-radius: 12px 12px 0 0;
+
+    h2 {
+      font-size: 1.3rem;
+    }
+  }
+
+  .policy-content {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1.2rem;
+    }
+  }
+
+  .policy-section {
+    padding: 0.8rem;
+
+    h4 {
+      font-size: 1rem;
+    }
+
+    p, li {
+      font-size: 0.9rem;
+    }
+  }
+}

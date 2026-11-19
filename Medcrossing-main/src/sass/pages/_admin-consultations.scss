@@ -1,0 +1,539 @@
+// Admin dashboard: Consultations tab.
+// Colours mirror the variables in _admin-dashboard.scss.
+$c-accent: #8c181b;
+$c-text: #1e293b;
+$c-text-2: #64748b;
+$c-muted: #94a3b8;
+$c-border: #e2e8f0;
+$c-success: #10b981;
+$c-warning: #f59e0b;
+$c-danger: #ef4444;
+$c-info: #3b82f6;
+
+.admin-consultations {
+  .consult-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid $c-border;
+    background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+  }
+
+  .consult-heading {
+    flex: 1 1 240px;
+    min-width: 0;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: $c-text;
+      font-family: "Gilroy-Bold", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: $c-text-2;
+      font-size: 0.86rem;
+    }
+  }
+
+  .consult-vip {
+    padding: 2px 8px;
+    border-radius: 20px;
+    color: #92700c;
+    background: #f5e6b8;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .consult-back,
+  .consult-more,
+  .consult-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid $c-border;
+    border-radius: 9px;
+    color: $c-text;
+    background: #fff;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      border-color: $c-accent;
+      color: $c-accent;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .consult-clear {
+    padding: 8px 12px;
+    color: $c-text-2;
+  }
+
+  .consult-total-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #8c181b, #d4343a);
+
+    strong {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    span {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+  }
+
+  .consult-mini-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 14px 28px 0;
+    color: $c-text-2;
+    font-size: 0.84rem;
+
+    b {
+      color: $c-text;
+    }
+  }
+
+  .consult-alert {
+    margin: 16px 28px 0;
+  }
+
+  .consult-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px 28px 0;
+  }
+
+  .consult-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid $c-border;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+
+    &.primary {
+      border-color: rgba(140, 24, 27, 0.25);
+      background: #fff8f8;
+    }
+
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      color: $c-text;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    div > span {
+      color: $c-text-2;
+      font-size: 0.78rem;
+    }
+  }
+
+  .consult-summary-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: $c-accent;
+    background: rgba(140, 24, 27, 0.1);
+
+    &.completed {
+      color: $c-success;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    &.pending {
+      color: $c-warning;
+      background: rgba(245, 158, 11, 0.14);
+    }
+  }
+
+  .consult-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px 28px;
+  }
+
+  .consult-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid $c-border;
+    border-radius: 10px;
+    color: $c-muted;
+    background: #f8fafc;
+
+    &:focus-within {
+      border-color: $c-info;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: $c-text;
+      background: transparent;
+      font: inherit;
+    }
+  }
+
+  .consult-select,
+  .consult-date-range label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      color: $c-text-2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    select,
+    input {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid $c-border;
+      border-radius: 9px;
+      color: $c-text;
+      background: #fff;
+      font: inherit;
+      font-size: 0.88rem;
+
+      &:focus {
+        outline: 0;
+        border-color: $c-info;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+      }
+    }
+  }
+
+  .consult-date-range {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .consult-table-scroll {
+    margin: 0 28px 20px;
+    border: 1px solid $c-border;
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+
+  .consult-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    color: $c-text;
+
+    th {
+      padding: 14px 18px;
+      border-bottom: 1px solid $c-border;
+      color: $c-text-2;
+      background: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: left;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    td {
+      padding: 15px 18px;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 0.9rem;
+      vertical-align: middle;
+
+      small {
+        display: block;
+        margin-top: 2px;
+        color: $c-muted;
+        font-size: 0.76rem;
+      }
+    }
+
+    .num {
+      text-align: center;
+    }
+
+    tbody tr {
+      transition: background 0.2s ease;
+
+      &:nth-child(even) {
+        background: #fbfcfe;
+      }
+
+      &:hover {
+        background: #f1f7fc;
+      }
+
+      &:last-child td {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  // The doctor overview has six columns, so it is kept compact enough to fit
+  // tablet widths without sideways scrolling.
+  .consult-doctors-table {
+    min-width: 560px;
+
+    th,
+    td {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    th.num {
+      width: 92px;
+    }
+
+    td:first-child {
+      min-width: 150px;
+    }
+  }
+
+  .consult-doctor-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .consult-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: $c-accent;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: #6f1215;
+      box-shadow: 0 0 0 3px rgba(140, 24, 27, 0.18);
+    }
+  }
+
+  .consult-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    &-successful {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    &-pending {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    &-cancelled {
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+  }
+
+  .consult-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 28px 24px;
+    color: $c-text-2;
+    font-size: 0.84rem;
+  }
+
+  .consult-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 28px 28px;
+    padding: 12px 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    color: #1e3a5f;
+    background: #eff6ff;
+    font-size: 0.82rem;
+    line-height: 1.5;
+
+    svg {
+      margin-top: 3px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .consult-summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .consult-header,
+    .consult-mini-stats,
+    .consult-filters,
+    .consult-summary-grid,
+    .consult-footer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .consult-alert,
+    .consult-note,
+    .consult-table-scroll {
+      margin-left: 16px;
+      margin-right: 16px;
+    }
+
+    .consult-summary-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .consult-search {
+      max-width: none;
+      flex-basis: 100%;
+    }
+
+    .consult-select,
+    .consult-date-range,
+    .consult-date-range label {
+      flex: 1 1 100%;
+    }
+
+    .consult-date-range label {
+      flex: 1 1 calc(50% - 6px);
+    }
+
+    // Tables turn into stacked cards on phones instead of scrolling sideways.
+    .consult-table-scroll {
+      border: 0;
+      overflow: visible;
+    }
+
+    .consult-table {
+      min-width: 0;
+
+      thead {
+        display: none;
+      }
+
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr,
+      tbody tr:nth-child(even) {
+        margin-bottom: 12px;
+        padding: 6px 0;
+        border: 1px solid $c-border;
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 16px;
+        border-bottom: 0;
+        text-align: right !important;
+
+        small {
+          margin-top: 0;
+        }
+
+        &::before {
+          content: attr(data-label);
+          color: $c-text-2;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-align: left;
+          text-transform: uppercase;
+        }
+
+        &[data-label=""]::before {
+          content: none;
+        }
+
+        &[data-label=""] {
+          justify-content: stretch;
+        }
+
+        &[data-label=""] .consult-view {
+          justify-content: center;
+          width: 100%;
+          padding: 11px 13px;
+        }
+      }
+    }
+  }
+}

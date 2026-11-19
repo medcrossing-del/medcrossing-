@@ -1,0 +1,905 @@
+.gradiant {
+  display: block;
+  margin: 80px auto 0;
+  padding: 20px 80px;
+  background: linear-gradient(to right, #B5616C, #8C1A1F);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: "bahnschrift", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+.custom-width{
+  max-width: 1100px !important;
+}
+.center{
+  display:block;
+  margin:auto;
+}
+.custom-background{
+  backgroundColor: "#f5f5f5";
+}
+a{
+    text-decoration: none !important;
+}
+
+/* Fixed Navbar for Home Page Mobile View Only */
+@media (max-width: 991px) {
+  body.home-page-active .navbar-wrapper,
+  .home-page .navbar-wrapper {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+    background: transparent !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    padding: 12px 0 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+    z-index: 1000 !important;
+  }
+
+  body.home-page-active,
+  .home-page {
+    padding-top: 75px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.home-page-active,
+  .home-page {
+    padding-top: 70px !important;
+  }
+}
+
+
+
+/* Global text justify */
+/* p, li, div, span {
+  text-align: justify !important;
+}
+ */
+/* Exceptions for specific elements that shouldn't be justified */
+/* .text-center, .text-left, .text-right,
+h1, h2, h3, h4, h5, h6,
+.btn, button,
+.nav-link, .navbar-brand,
+.form-control, input, select {
+  text-align: inherit !important;
+} */
+
+/* Global Appointment Button Styling */
+.appointment-btn {
+  background-color: rgba(145, 36, 39, 1) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 12px 24px !important;
+  font-family: "bahnschrift", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+
+.appointment-btn:hover {
+  background-color: #7a1719 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(140, 24, 27, 0.3) !important;
+}
+
+.appointment-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Find Doctor Page Mobile Responsiveness */
+@media (max-width: 768px) {
+  .find-doctor-page .container {
+    padding: 20px 15px !important;
+  }
+
+  .find-doctor-page .page-header h1 {
+    fontSize: "28px" !important;
+    margin-bottom: "30px" !important;
+  }
+
+  .find-doctor-page .search-filters .row {
+    flex-direction: column !important;
+  }
+
+  .find-doctor-page .search-filters .col-md-3 {
+    width: 100% !important;
+    margin-bottom: 15px !important;
+  }
+
+  .find-doctor-page .doctors-grid .col-lg-3 {
+    width: 100% !important;
+  }
+
+  .find-doctor-page .doctor-card {
+    margin-bottom: 20px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .find-doctor-page .pagination ul {
+    gap: 4px !important;
+  }
+
+  .find-doctor-page .pagination button {
+    width: 35px !important;
+    height: 35px !important;
+    font-size: 12px !important;
+  }
+}
+.black-button {
+    background-color: #000 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    font-family: bahnschrift, sans-serif !important;
+    flex: 1 !important;
+}
+
+.black-button:hover {
+    background-color: rgba(145, 36, 39, 1) !important;
+}
+
+/* Doctor Type Toggle Styles */
+.doctor-type-toggle .toggle-btn:hover:not(.active) {
+    background-color: rgba(145, 36, 39, 0.1) !important;
+    color: rgba(145, 36, 39, 1) !important;
+}
+
+.doctor-type-toggle .toggle-btn.active {
+    box-shadow: 0 2px 4px rgba(145, 36, 39, 0.3) !important;
+}
+
+/* Mobile responsiveness for toggle */
+@media (max-width: 768px) {
+    .doctor-type-toggle .toggle-container {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+    
+    .doctor-type-toggle .toggle-btn {
+        flex: 1 !important;
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+        min-width: auto !important;
+    }
+}
+
+/* Custom Dropdown Styling */
+.custom-dropdown option {
+  color: #333 !important;
+  background-color: #fff !important;
+  font-weight: 500 !important;
+  padding: 8px 12px !important;
+}
+
+.custom-dropdown option:hover {
+  background-color: #f8f9fa !important;
+  color: #000 !important;
+}
+
+.custom-dropdown option:checked {
+  background-color: #8C181B !important;
+  color: #fff !important;
+}
+
+.custom-dropdown:focus option {
+  color: #000 !important;
+  background-color: #fff !important;
+}
+
+/* Ensure dropdown options are bright and visible */
+select.custom-dropdown option {
+  background: #ffffff;
+  color: #333333;
+  font-weight: 500;
+  padding: 12px 24px !important;
+  font-size: 16px !important;
+  font-family: bahnschrift, sans-serif !important;
+}
+
+
+/* Patient Dashboard Full Screen Styles */
+.patient-dashboard-container {
+  min-height: 100vh !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Patient Dashboard Mobile Styles */
+@media (max-width: 991.98px) {
+  .dashboard-container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .main-content-mobile {
+    padding: 15px !important;
+    margin-left: 0 !important;
+    transition: none !important;
+    /* padding-top: 70px !important; Add more top padding for hamburger space */
+  }
+
+  .welcome-section-mobile {
+    padding: 25px 15px !important; /* Increased padding for more spacing */
+    margin-bottom: 0px !important; /* Increased margin */
+    margin-top: 0px !important; /* Add top margin to push it down */
+  }
+
+  .welcome-content-mobile {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  .welcome-text-mobile {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .welcome-heading-mobile {
+    font-size: 24px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .welcome-name-mobile {
+    font-size: 20px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .welcome-description-mobile {
+    text-align: center !important;
+    font-size: 14px !important;
+    padding: 0 !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Notifications Mobile Styles */
+  .patient-notifications-mobile {
+    padding: 15px !important;
+  }
+
+  .patient-notifications-mobile .notification-item {
+    padding: 12px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .patient-notifications-mobile .notification-content {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .patient-notifications-mobile .notification-title {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    word-break: break-word !important;
+  }
+
+  .patient-notifications-mobile .notification-message {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Appointments Mobile Styles */
+  .patient-appointments-mobile {
+    padding: 15px !important;
+  }
+
+  .patient-appointments-mobile .appointment-card {
+    flex-direction: column !important;
+    padding: 15px !important;
+    gap: 12px !important;
+  }
+
+  .patient-appointments-mobile .appointment-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .patient-appointments-mobile .appointment-details {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #e9ecef !important;
+    flex-wrap: wrap !important;
+  }
+
+  .patient-appointments-mobile .doctor-image {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .patient-appointments-mobile .doctor-name {
+    font-size: 14px !important;
+    margin: 0 0 4px 0 !important;
+  }
+
+  .patient-appointments-mobile .appointment-location {
+    font-size: 12px !important;
+  }
+}
+
+  /* Dashboard Cards Mobile */
+  .dashboard-cards-mobile .col-md-3 {
+    margin-bottom: 15px !important;
+  }
+
+  .dashboard-cards-mobile .card {
+    border-radius: 12px !important;
+  }
+
+  .dashboard-cards-mobile .card-body {
+    padding: 20px 15px !important;
+  }
+
+  /* Header Mobile - Header now above search */
+  .dashboard-header-mobile {
+    flex-direction: row !important; /* Change to row for mobile */
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    position: relative !important;
+    margin-bottom: 20px !important; /* Reduced since search is below */
+    margin-top: 0px !important; /* More margin since header is on top */
+  }
+
+  .dashboard-header-mobile .input-group {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* Mobile search bar container styling */
+  .d-lg-none .input-group {
+    background: white !important;
+    border-radius: 25px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+  }
+
+  .dashboard-header-mobile .headerRight {
+    justify-content: flex-end !important;
+    gap: 15px !important;
+    width: auto !important;
+  }
+
+  /* Bottom Section Mobile */
+  .bottom-section-mobile .col-md-6 {
+    margin-bottom: 20px !important;
+  }
+
+  .bottom-section-mobile .card-body {
+    padding: 15px 10px !important;
+  }
+
+  .bottom-section-mobile .scrollable-content {
+    max-height: 200px !important;
+  }
+
+  /* Health Tips Mobile */
+  .health-tips-mobile .d-flex {
+    padding: 15px !important;
+  }
+
+  /* Notifications Mobile */
+  .notifications-mobile .col-6 {
+    margin-bottom: 10px !important;
+  }
+
+  .notifications-mobile .d-flex {
+    padding: 8px !important;
+    min-height: auto !important;
+  }
+
+  .notifications-mobile p {
+    font-size: 12px !important;
+  }
+
+  .notifications-mobile small {
+    font-size: 10px !important;
+  }
+
+
+/* Patient Settings Mobile Styles */
+.patient-settings-mobile {
+  padding: 10px !important;
+}
+
+.patient-settings-mobile .form-control,
+.patient-settings-mobile .form-select {
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+}
+
+.patient-settings-mobile label {
+  font-size: 13px !important;
+  margin-bottom: 6px !important;
+}
+
+.patient-settings-mobile h3 {
+  font-size: 16px !important;
+}
+
+.patient-settings-mobile h4 {
+  font-size: 14px !important;
+}
+
+/* Patient Settings Tablet Styles */
+.patient-settings-tablet {
+  padding: 15px !important;
+}
+
+.patient-settings-tablet .form-control,
+.patient-settings-tablet .form-select {
+  padding: 11px 14px !important;
+}
+
+@media (max-width: 575.98px) {
+  .welcome-section-mobile {
+    padding: 10px 10px !important; /* Maintain good padding even on small screens */
+    margin-top: 0px !important; /* More top padding on smaller screens */
+  }
+
+  .welcome-heading-mobile {
+    font-size: 20px !important;
+  }
+
+  .welcome-name-mobile {
+    font-size: 18px !important;
+  }
+
+  .welcome-description-mobile {
+    font-size: 13px !important;
+  }
+
+  .main-content-mobile {
+    padding: 10px !important;
+    padding-top: 0px !important; /* More top padding for hamburger clearance */
+  }
+
+  .dashboard-cards-mobile .card-body {
+    padding: 15px 10px !important;
+  }
+
+  .dashboard-header-mobile {
+    padding: 10px !important;
+    margin-top: 0px !important; /* Reduced since search is above */
+    margin-bottom: 20px !important; /* More space below header */
+  }
+
+  .dashboard-header-mobile .input-group {
+    max-width: 100% !important;
+  }
+
+  .bottom-section-mobile .card-body {
+    padding: 10px 5px !important;
+  }
+
+  .health-tips-mobile .d-flex {
+    padding: 10px !important;
+  }
+
+  .notifications-mobile .d-flex {
+    padding: 6px !important;
+  }
+
+  /* Hamburger positioning for very small screens */
+  .hamburger-menu {
+    top: 15px !important;
+    left: 15px !important;
+  }
+
+  /* Keep narrow-screen controls inside the viewport. */
+  .doctor-type-toggle {
+    width: 100%;
+  }
+
+  .doctor-type-toggle .toggle-container {
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    .doctor-type-toggle .toggle-container {
+      display: flex !important;
+      width: 100%;
+    }
+
+    .doctor-type-toggle .toggle-btn {
+      flex: 1 1 0;
+      min-width: 0 !important;
+      padding: 10px 8px !important;
+      font-size: 13px !important;
+    }
+
+    .specialities-header {
+      align-items: flex-start !important;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .specialities-header h1 {
+      font-size: clamp(2rem, 9vw, 2.5rem) !important;
+    }
+
+    .specialities-controls {
+      width: 100%;
+    }
+
+    .speciality-column {
+      width: min(100%, 200px) !important;
+    }
+  }
+}
+
+/* Hamburger Menu Animation - Improved positioning and styling */
+.hamburger-menu {
+  position: fixed !important; /* Changed to fixed for better positioning */
+  top: 15px !important; /* Slightly lower for better visual balance */
+  left: 20px !important; /* Slightly more inset */
+  z-index: 1100 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 12px rgba(140, 24, 27, 0.2) !important; /* Softer shadow */
+}
+
+.hamburger-menu:hover {
+  background-color: #7a1719 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 16px rgba(140, 24, 27, 0.3) !important; /* Enhanced shadow on hover */
+}
+
+.hamburger-menu:active {
+  transform: scale(0.95) !important;
+}
+
+.hamburger-menu:focus {
+  outline: none !important;
+  box-shadow: 0 4px 12px rgba(140, 24, 27, 0.4) !important;
+}
+
+/* Mobile Sidebar Animation */
+.mobile-sidebar.open {
+  left: 0 !important;
+}
+
+/* Responsive Grid Improvements */
+@media (max-width: 991.98px) {
+  .row.g-3 {
+    margin: 0 -8px !important;
+  }
+
+  .row.g-3 > * {
+    padding: 0 8px !important;
+  }
+
+  .col-md-3 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .col-md-6 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Hide the global navbar on dashboard pages */
+body.patient-dashboard-active .navbar-wrapper {
+  display: none !important;
+}
+
+/* Doctor Dashboard Mobile Styles */
+@media (max-width: 991.98px) {
+  .doctor-dashboard-container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .doctor-main-content-mobile {
+    padding: 15px !important;
+    padding-top: 68px !important;
+    margin-left: 0 !important;
+    transition: none !important;
+  }
+
+  /* Doctor Appointments Mobile Styles */
+  .doctor-appointments-table-mobile .table-mobile {
+    overflow-x: auto !important;
+  }
+
+  .doctor-appointments-table-mobile .calendar-container {
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 260px !important;
+  }
+
+  .doctor-appointments-table-mobile .calendar-container span {
+    font-size: 12px !important;
+  }
+
+  .doctor-appointments-table-mobile .fa-calendar-alt {
+    font-size: 14px !important;
+  }
+
+  .doctor-header-mobile {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    position: relative !important;
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+  }
+
+  .doctor-header-mobile .input-group {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .doctor-header-mobile .d-lg-none .input-group {
+    background: white !important;
+    border-radius: 25px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+  }
+
+  .doctor-header-mobile .headerRight {
+    justify-content: flex-end !important;
+    gap: 15px !important;
+    width: auto !important;
+  }
+
+  /* Doctor Dashboard Cards Mobile */
+  .doctor-appointments-table-mobile {
+    margin-bottom: 15px !important;
+  }
+
+  .doctor-appointments-table-mobile .card {
+    border-radius: 12px !important;
+  }
+
+  .doctor-appointments-table-mobile .card-body {
+    padding: 15px 10px !important;
+  }
+
+  .doctor-appointments-table-mobile table {
+    font-size: 12px !important;
+  }
+
+  .doctor-appointments-table-mobile th,
+  .doctor-appointments-table-mobile td {
+    padding: 8px 4px !important;
+  }
+
+  /* Doctor Patient Card Mobile */
+  .doctor-patient-card-mobile {
+    margin-top: 15px !important;
+  }
+
+  .doctor-patient-card-mobile .card-body {
+    padding: 15px 10px !important;
+  }
+
+  .doctor-patient-card-mobile .health-metrics {
+    margin-bottom: 15px !important;
+  }
+
+  .doctor-patient-card-mobile .health-metric-item {
+    padding: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .doctor-patient-card-mobile .health-stats {
+    gap: 8px !important;
+  }
+
+  .doctor-patient-card-mobile .health-stats > div {
+    padding: 12px 8px !important;
+  }
+}
+
+/* Doctor Appointments Tablet Styles */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .doctor-appointments-table-mobile table {
+    font-size: 13px !important;
+  }
+
+  .doctor-appointments-table-mobile th,
+  .doctor-appointments-table-mobile td {
+    padding: 12px 15px !important;
+  }
+
+  .doctor-appointments-table-mobile .calendar-container {
+    width: 180px !important;
+    height: 36px !important;
+    gap: 6rem !important;
+  }
+}
+
+/* Tablet Styles for Notifications and Appointments */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .patient-notifications-tablet {
+    padding: 20px !important;
+  }
+
+  .patient-notifications-tablet .notification-item {
+    padding: 14px !important;
+  }
+
+  .patient-notifications-tablet .notification-title {
+    font-size: 14px !important;
+  }
+
+  .patient-notifications-tablet .notification-message {
+    font-size: 12px !important;
+  }
+
+  .patient-appointments-tablet {
+    padding: 20px !important;
+  }
+
+  .patient-appointments-tablet .appointment-card {
+    padding: 18px !important;
+    gap: 15px !important;
+  }
+
+  .patient-appointments-tablet .doctor-image {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .patient-appointments-tablet .doctor-name {
+    font-size: 15px !important;
+  }
+
+  .patient-appointments-tablet .appointment-text {
+    font-size: 13px !important;
+  }
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 575.98px) {
+  .doctor-main-content-mobile {
+    padding: 10px !important;
+    padding-top: 0px !important;
+  }
+
+  .doctor-header-mobile {
+    padding: 10px !important;
+    margin-top: 0px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .doctor-header-mobile .input-group {
+    max-width: 100% !important;
+  }
+
+  .doctor-appointments-table-mobile .card-body {
+    padding: 10px 5px !important;
+  }
+
+  .doctor-appointments-table-mobile table {
+    font-size: 11px !important;
+  }
+
+  .doctor-appointments-table-mobile th,
+  .doctor-appointments-table-mobile td {
+    padding: 6px 2px !important;
+  }
+
+  .doctor-patient-card-mobile .card-body {
+    padding: 10px 5px !important;
+  }
+
+  .doctor-patient-card-mobile .health-metric-item {
+    padding: 6px !important;
+  }
+
+  .doctor-patient-card-mobile .health-stats > div {
+    padding: 10px 6px !important;
+  }
+
+  /* Extra Small Mobile Styles */
+  .patient-notifications-mobile .notification-filter-tabs {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+  }
+
+  .patient-notifications-mobile .notification-filter-btn {
+    font-size: 9px !important;
+    padding: 4px 6px !important;
+  }
+
+  .patient-appointments-mobile .appointment-details {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .patient-appointments-mobile .appointment-detail-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 4px 0 !important;
+  }
+}
+.cursor-pointer{
+  cursor:pointer;
+}
+
+/* Login Page Specific Styles - Hide Logo but Show White Hamburger on MOBILE ONLY */
+@media (max-width: 991px) {
+  .navbar-wrapper[data-login-page="true"] {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1100 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none; /* Allow clicks to pass through */
+  }
+
+  .navbar-wrapper[data-login-page="true"] .custom-navbar {
+    background: transparent !important;
+  }
+
+  .navbar-wrapper[data-login-page="true"] .navbar-brand,
+  .navbar-wrapper[data-login-page="true"] .nav-actions,
+  .navbar-wrapper[data-login-page="true"] .navbar-collapse {
+    display: none !important;
+  }
+
+  .navbar-wrapper[data-login-page="true"] .custom-toggler {
+    pointer-events: auto; /* Allow clicks on hamburger */
+    position: fixed !important;
+    /* top: 20px !important; */
+    right: 20px !important;
+    left: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+    z-index: 1100 !important;
+  }
+
+  .navbar-wrapper[data-login-page="true"] .custom-toggler .hamburger span {
+    background: #ffffff !important;
+    height: 2.5px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .navbar-wrapper[data-login-page="true"] .custom-toggler .hamburger.active span {
+    background: #ffffff !important;
+  }
+}

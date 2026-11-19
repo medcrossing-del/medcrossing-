@@ -1,0 +1,80 @@
+
+// Display utilities
+.text-center {
+  text-align: center;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+// Spacing utilities
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mb-40 {
+  margin-bottom: 40px;
+}
+
+.mb-60 {
+  margin-bottom: 60px;
+}
+
+// Container utility
+.container {
+  @include container();
+}
+
+// Button utilities
+.btn-primary {
+  @include button-primary();
+  padding: 15px 40px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  
+  @media (max-width: 576px) {
+    padding: 12px 30px;
+  }
+}
+
+.btn-outline {
+  @include button-outline();
+  padding: 15px 40px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  
+  @media (max-width: 576px) {
+    padding: 12px 30px;
+  }
+}
+
+// Tag utility
+.tag {
+  @include tag();
+}
+
+// Grid utilities
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}

@@ -1,0 +1,333 @@
+/* Tailwind is imported separately via ./tailwind.css (see layout.js) */
+
+/* Performance optimizations - Font loading with display swap */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Font-display swap for better performance */
+@font-face {
+  font-family: 'bahnschrift';
+  src: local('bahnschrift'), local('Bahnschrift');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  font-family: bahnschrift, sans-serif !important;
+
+  /* Mobile scroll optimization */
+  @media (max-width: 991px) {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+
+    /* Additional mobile performance optimizations */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* GPU acceleration for animations */
+.animated-element {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Custom scrollbar styles */
+.scrollable-content {
+
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #8C181B;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #7C1922;
+  }
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #8C181B #f5f5f5;
+}
+
+/* Policy Pages Styling */
+.terms-container,
+.privacy-container,
+.refund-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 2rem 0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .terms-content,
+  .privacy-content,
+  .refund-content {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    line-height: 1.6;
+
+    h1 {
+      color: #8C181B;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .last-updated {
+      text-align: center;
+      color: #666;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    section {
+      margin-bottom: 2rem;
+
+      h2 {
+        color: #8C181B;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #8C181B;
+        padding-bottom: 0.5rem;
+      }
+
+      h3 {
+        color: #333;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 1rem;
+        text-align: justify;
+      }
+
+      ul,
+      ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+
+        li {
+          color: #555;
+          margin-bottom: 0.5rem;
+
+          strong {
+            color: #8C181B;
+          }
+
+          ul {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+          }
+        }
+      }
+    }
+
+    .agreement-section,
+    .acknowledgment-section,
+    .policy-acknowledgment {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #8C181B;
+      margin-top: 2rem;
+
+      p {
+        margin: 0;
+        color: #333;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* Footer Styling Enhancement */
+.footer-section {
+  .footer-links {
+    .footer-nav {
+      .footer-link {
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+
+        &:hover {
+          color: #8C181B;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+  .terms-container,
+  .privacy-container,
+  .refund-container {
+    padding: 1rem 0;
+
+    .terms-content,
+    .privacy-content,
+    .refund-content {
+      padding: 1.5rem;
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      section {
+        h2 {
+          font-size: 1.3rem;
+        }
+
+        h3 {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+}
+
+/* Doctor Profile Mobile Responsive Styles */
+.doctor-profile-card {
+  transition: all 0.3s ease;
+
+  @media (max-width: 767px) {
+    padding: 15px !important;
+
+    /* Constrain initials and image size on mobile */
+    .doctor-profile-image,
+    .doctor-profile-initials {
+      width: 120px !important;
+      height: 120px !important;
+      min-width: 120px !important;
+      max-width: 120px !important;
+      min-height: 120px !important;
+      max-height: 120px !important;
+      flex-shrink: 0 !important;
+      flex-grow: 0 !important;
+    }
+
+    .doctor-profile-initials span {
+      font-size: 40px !important;
+    }
+  }
+}
+
+/* Doctor Profile Stats Row - Mobile - Keep inline! */
+@media (max-width: 767px) {
+  .doctor-profile-card .doctor-stats-row {
+    .col-6 {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      padding: 6px 4px !important;
+      gap: 6px !important;
+
+      >div {
+        flex-shrink: 0 !important;
+      }
+
+      span {
+        font-size: 11px !important;
+        text-align: left !important;
+        word-wrap: break-word !important;
+      }
+    }
+  }
+}
+
+/* Smooth mobile experience */
+@media (max-width: 991px) {
+  .doctor-profile-card {
+    .badge {
+      font-size: 12px !important;
+      padding: 3px 8px !important;
+    }
+
+    h4 {
+      font-size: 18px !important;
+    }
+  }
+}
+
+/* Doctor Info Section - Left aligned on mobile */
+@media (max-width: 767px) {
+  .doctor-profile-card .doctor-info-section {
+    text-align: left !important;
+
+    .d-flex {
+      justify-content: flex-start !important;
+    }
+  }
+
+  /* Right side info - left aligned */
+  .doctor-profile-card .doctor-right-info {
+    align-items: flex-start !important;
+    margin-top: 12px;
+  }
+}
+
+/* Appointment Form Mobile Fixes */
+@media (max-width: 767px) {
+  .doctor-profile-card .card-body {
+    padding: 12px !important;
+
+    .row .col-6 {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+
+    .form-label {
+      font-size: 12px !important;
+      margin-bottom: 4px !important;
+    }
+
+    .form-select,
+    .form-control {
+      font-size: 12px !important;
+      padding: 6px 8px !important;
+      min-height: 36px !important;
+    }
+  }
+}
+
+/* Fix any large initials boxes elsewhere */
+@media (max-width: 767px) {
+
+  [style*="width: 120px"][style*="height: 120px"],
+  div[style*="width:120px"][style*="height:120px"] {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}

@@ -1,0 +1,82 @@
+// Custom Bootstrap Variables
+$primary: #8C181B;
+$secondary: #666;
+$light: #f8f9fa;
+$dark: #333;
+
+// Custom spacing scale
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * .25,
+  2: $spacer * .5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+  6: $spacer * 4,
+  7: $spacer * 5
+);
+
+// Custom breakpoints
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// Custom container sizes  
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+
+// Font families
+$font-family-sans-serif: "Gilroy-Regular", sans-serif;
+$headings-font-family: "Gilroy-Bold", sans-serif;
+$headings-font-weight: 700;
+
+// Border radius
+$border-radius: 8px;
+$border-radius-sm: 4px;
+$border-radius-lg: 12px;
+
+// Shadows
+$box-shadow: 0px 4px 24px 0px rgba(0, 0, 0, 0.08);
+$box-shadow-sm: 0px 2px 8px 0px rgba(0, 0, 0, 0.04);
+$box-shadow-lg: 0px 8px 32px 0px rgba(0, 0, 0, 0.12);
+
+// Import Bootstrap
+// Suppress Sass deprecation warnings
+@use "sass:color";
+@import "bootstrap/scss/bootstrap";
+
+// Custom utility classes
+.font-gilroy-bold {
+  font-family: "Gilroy-Bold", sans-serif !important;
+}
+
+.font-gilroy-medium {
+  font-family: "Gilroy-Medium", sans-serif !important;
+}
+
+.font-gilroy-regular {
+  font-family: "Gilroy-Regular", sans-serif !important;
+}
+
+.text-brand-primary {
+  color: #8C181B !important;
+}
+
+.bg-brand-primary {
+  background-color: #8C181B !important;
+}
+
+.border-brand-primary {
+  border-color: #8C181B !important;
+}

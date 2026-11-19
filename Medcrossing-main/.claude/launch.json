@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "medcrossing-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set PATH=C:\\Program Files\\nodejs;%PATH% && cd /d E:\\Nextjs-project\\Medcrossing\\medcrossing && npm run dev -- -p 3001"],
+      "port": 3001
+    }
+  ]
+}

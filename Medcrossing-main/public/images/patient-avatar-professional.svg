@@ -1,0 +1,33 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="216" y2="216" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#E7EEF5"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="66" y1="132" x2="174" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDE7F0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="98" y1="136" x2="142" y2="206" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8C181B"/>
+      <stop offset="1" stop-color="#B84B54"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="224" height="224" rx="48" fill="url(#bg)"/>
+  <rect x="8" y="8" width="224" height="224" rx="48" stroke="#D2DEE9" stroke-width="4"/>
+
+  <path d="M120 134C145.405 134 166 113.405 166 88C166 62.5949 145.405 42 120 42C94.5949 42 74 62.5949 74 88C74 113.405 94.5949 134 120 134Z" fill="#F4D8C7"/>
+  <path d="M156 84C156 63.0132 139.255 46 118.6 46C97.9446 46 81.2 63.0132 81.2 84V85.6C85.7614 78.6864 93.6809 74.2 102.6 74.2H135.4C144.319 74.2 152.239 78.6864 156.8 85.6L156 84Z" fill="#233645"/>
+  <path d="M90 89C90 90.6569 88.6569 92 87 92C85.3431 92 84 90.6569 84 89C84 87.3431 85.3431 86 87 86C88.6569 86 90 87.3431 90 89Z" fill="#233645"/>
+  <path d="M156 89C156 90.6569 154.657 92 153 92C151.343 92 150 90.6569 150 89C150 87.3431 151.343 86 153 86C154.657 86 156 87.3431 156 89Z" fill="#233645"/>
+  <path d="M120 104C125.523 104 130 99.5228 130 94H110C110 99.5228 114.477 104 120 104Z" fill="#E79A8E"/>
+
+  <path d="M54 214C57.2 170.8 84.9 146 120 146C155.1 146 182.8 170.8 186 214H54Z" fill="url(#coat)"/>
+  <path d="M98 214V150H142V214H98Z" fill="url(#shirt)"/>
+  <path d="M86 158L120 185L154 158" stroke="#C7D5E4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="182" r="6" fill="#EEF3F8"/>
+
+  <path d="M178 68C178 58.0589 186.059 50 196 50C205.941 50 214 58.0589 214 68V84C214 93.9411 205.941 102 196 102C186.059 102 178 93.9411 178 84V68Z" fill="#8C181B"/>
+  <path d="M196 57V95" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M187 70H205" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

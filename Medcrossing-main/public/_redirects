@@ -1,0 +1,9 @@
+# Redirect Netlify app → main domain
+https://medcrossing.netlify.app/*   https://www.medcrossing.com/:splat   301!
+
+# Redirect non-www → www
+http://medcrossing.com/*     https://www.medcrossing.com/:splat     301!
+https://medcrossing.com/*    https://www.medcrossing.com/:splat     301!
+
+# Serve index.html for SPA routes
+/*    /index.html   200

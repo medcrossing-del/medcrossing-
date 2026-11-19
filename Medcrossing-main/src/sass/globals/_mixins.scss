@@ -1,0 +1,183 @@
+
+// Container mixin
+@mixin container() {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 $container-padding;
+}
+
+// Button mixins
+@mixin button-primary() {
+  background: $primary-gradient;
+  color: #ffffff;
+  border: none;
+  border-radius: $border-radius-md;
+  font-family: "bahnschrift", sans-serif;
+  cursor: pointer;
+  transition: opacity $transition-default;
+  text-decoration: none;
+  
+  &:hover {
+    opacity: 0.9;
+    color: #ffffff;
+  }
+}
+
+@mixin button-outline() {
+  background-color: transparent;
+  border: 1px solid $primary-color;
+  color: $text-color;
+  border-radius: $border-radius-md;
+  font-family: "bahnschrift", sans-serif;
+  transition: all $transition-default;
+  
+  &:hover {
+    background-color: $primary-color;
+    color: white;
+  }
+}
+
+// Section mixins
+@mixin section-padding() {
+  padding: $section-padding;
+  
+  @media (max-width: 768px) {
+    padding: $section-padding-md;
+  }
+  
+  @media (max-width: 576px) {
+    padding: $section-padding-sm;
+  }
+}
+
+@mixin section-heading() {
+  font-family: "Gilroy-ExtraBold", sans-serif;
+  font-size: $font-size-xl;
+  font-weight: 400;
+  line-height: 1.2;
+  color: $text-color;
+  text-align: center;
+  margin-bottom: 60px;
+  
+  @media (max-width: 768px) {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+  
+  @media (max-width: 576px) {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+}
+
+// Card mixins
+@mixin card-base() {
+  background: $bg-primary;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform $transition-default;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// Image container mixin
+@mixin image-container() {
+  background: $primary-gradient-reverse;
+  border-radius: $border-radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $border-radius-xl;
+  }
+}
+
+// Tag mixin
+@mixin tag() {
+  padding: 8px 16px;
+  border-radius: $border-radius-sm;
+  font-family: "bahnschrift", sans-serif;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  background-color: $accent-color;
+  color: $text-color;
+  
+  @media (max-width: 576px) {
+    font-size: $font-size-xs;
+    padding: 6px 12px;
+  }
+}
+
+// Service icon mixin
+@mixin service-icon() {
+  width: 40px;
+  height: 40px;
+  background-color: $accent-color;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $primary-color;
+  flex-shrink: 0;
+}
+
+// Border line mixin
+@mixin section-border() {
+  position: relative;
+  
+  &::before {
+    content: '';
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: $container-max-width;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: $border-color;
+  }
+  
+  &::after {
+    content: '';
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: $container-max-width;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: $border-color;
+  }
+}
+
+// Grid mixins
+@mixin grid-cards() {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+@mixin grid-cards() {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+@mixin grid-auto-fit() {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}

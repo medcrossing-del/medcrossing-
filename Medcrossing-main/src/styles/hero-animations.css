@@ -1,0 +1,295 @@
+/* Performance optimized animations with will-change and GPU acceleration */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(20px) translateZ(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px) translateZ(0);
+  }
+  70% {
+    transform: scale(0.95) translateY(2px) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) translateZ(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-heading {
+  background: linear-gradient(135deg, #B5616C 0%, #8C1A1F 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  position: relative;
+  /* Prevent movement */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  text-align: center !important;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #B5616C, #8C1A1F);
+  /* Remove animation */
+}
+
+@keyframes expandWidth {
+  to {
+    width: 100%;
+  }
+}
+
+.animate-item {
+  opacity: 0;
+  animation: fadeInDown 0.20s ease-out forwards;
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+  border-left: 4px solid #8B1B1D;
+  padding: 15px 20px;
+  margin: 12px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(181, 97, 108, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  /* Prevent layout shift by maintaining space */
+  will-change: opacity, transform;
+}
+
+.animate-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200px;
+  width: 200px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(181, 97, 108, 0.2),
+    transparent
+  );
+  animation: shimmer 1s infinite;
+}
+
+.animate-item:hover {
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(181, 97, 108, 0.2);
+  border-left-color: #B5616C;
+}
+
+
+
+.hero-paragraph {
+  position: relative;
+  /* Prevent movement */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-paragraph ul {
+  list-style: none;
+  padding: 0;
+  /* Reserve space to prevent layout shift */
+  min-height: 400px;
+  /* Prevent movement */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Only animate list items, not the container */
+
+.animate-item:nth-child(1) { animation-delay: 0s; }
+.animate-item:nth-child(2) { animation-delay: 0.08s; }
+.animate-item:nth-child(3) { animation-delay: 0.12s; }
+.animate-item:nth-child(4) { animation-delay: 0.14s; }
+.animate-item:nth-child(5) { animation-delay: 0.16s; }
+.animate-item:nth-child(6) { animation-delay: 0.18s; }
+
+
+.highlight-text {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: all 0.1s ease;
+}
+
+.highlight-text::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea20, #764ba220);
+  border-radius: 4px;
+  z-index: -1;
+  transform: scale(0);
+  transition: transform 0.1s ease;
+}
+
+.animate-item:hover .highlight-text::before {
+  transform: scale(1);
+}
+
+.accent-text {
+  color: #667eea;
+  font-weight: 500;
+  position: relative;
+  padding: 1px 3px;
+  transition: all 0.1s ease;
+}
+
+.accent-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.1s ease;
+}
+
+.animate-item:hover .accent-text::after {
+  width: 100%;
+}
+
+.animate-item:hover .accent-text {
+  color: #764ba2;
+}
+
+
+.hero-paragraph {
+  position: relative;
+  padding: 20px 0;
+}
+
+/* .hero-paragraph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, #667eea, #764ba2);
+  border-radius: 3px;
+  opacity: 0.3;
+  animation: slideInLeft 1s ease-out 0.8s both;
+} */
+
+
+@media (max-width: 768px) {
+  /* Disable all animations on mobile ONLY for better performance */
+  .animate-item {
+    padding: 12px 15px;
+    margin: 8px 0;
+    /* Keep the styling but remove animations */
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  
+  .animate-item::before {
+    /* Remove shimmer animation on mobile */
+    animation: none !important;
+  }
+  
+  .animate-item:hover {
+    /* Remove hover transform on mobile */
+    transform: none !important;
+  }
+  
+  .hero-heading {
+    font-size: 1.8rem;
+    /* Remove typing animation on mobile */
+    animation: none !important;
+  }
+  
+  .hero-heading::after {
+    /* Remove blinking cursor on mobile */
+    animation: none !important;
+    display: none !important;
+  }
+  
+  .hero-content {
+    /* Remove content fade-in animation on mobile */
+    animation: none !important;
+  }
+  
+  /* .hero-paragraph::before {
+    left: -10px;
+    width: 4px;
+  } */
+}

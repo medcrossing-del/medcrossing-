@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Styles Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .demo-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .demo-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .demo-item:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+
+        .demo-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .demo-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .demo-list li {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            margin: 8px 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Animation Classes */
+        .fade-in { opacity: 0; animation: fadeIn 0.8s ease forwards; }
+        .fade-in-up { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards; }
+        .fade-in-down { opacity: 0; transform: translateY(-30px); animation: fadeInDown 0.8s ease forwards; }
+        .fade-in-left { opacity: 0; transform: translateX(-30px); animation: fadeInLeft 0.8s ease forwards; }
+        .fade-in-right { opacity: 0; transform: translateX(30px); animation: fadeInRight 0.8s ease forwards; }
+
+        .slide-up { transform: translateY(100%); animation: slideUp 0.8s ease forwards; }
+        .slide-down { transform: translateY(-100%); animation: slideDown 0.8s ease forwards; }
+        .slide-left { transform: translateX(100%); animation: slideLeft 0.8s ease forwards; }
+        .slide-right { transform: translateX(-100%); animation: slideRight 0.8s ease forwards; }
+
+        .zoom-in { opacity: 0; transform: scale(0); animation: zoomIn 0.8s ease forwards; }
+        .zoom-out { opacity: 0; transform: scale(1.5); animation: zoomOut 0.8s ease forwards; }
+        .pop-scale { transform: scale(0); animation: popScale 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+
+        .bounce-in { transform: translateY(100px); animation: bounceIn 1s ease forwards; }
+        .elastic-in { transform: scale(0); animation: elasticIn 1s ease forwards; }
+
+        .rotate-in { opacity: 0; transform: rotate(180deg); animation: rotateIn 0.8s ease forwards; }
+        .flip-x { transform: rotateX(90deg); animation: flipX 0.8s ease forwards; }
+        .flip-y { transform: rotateY(90deg); animation: flipY 0.8s ease forwards; }
+
+        .blur-in { filter: blur(10px); opacity: 0; animation: blurIn 1s ease forwards; }
+
+        .staggered-item { opacity: 0; transform: translateY(20px); }
+        .reveal-mask { overflow: hidden; position: relative; }
+        .reveal-mask::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #667eea;
+            transform: translateX(-100%);
+        }
+        .reveal-mask.active::after { animation: revealMask 1s ease forwards; }
+
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+            animation: typing 2s steps(40) forwards;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInRight { to { opacity: 1; transform: translateX(0); } }
+
+        @keyframes slideUp { to { transform: translateY(0); } }
+        @keyframes slideDown { to { transform: translateY(0); } }
+        @keyframes slideLeft { to { transform: translateX(0); } }
+        @keyframes slideRight { to { transform: translateX(0); } }
+
+        @keyframes zoomIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes zoomOut { to { opacity: 1; transform: scale(1); } }
+        @keyframes popScale { to { transform: scale(1); } }
+
+        @keyframes bounceIn {
+            0% { transform: translateY(100px); }
+            60% { transform: translateY(-10px); }
+            80% { transform: translateY(5px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes elasticIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            75% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes rotateIn { to { opacity: 1; transform: rotate(0deg); } }
+        @keyframes flipX { to { transform: rotateX(0deg); } }
+        @keyframes flipY { to { transform: rotateY(0deg); } }
+
+        @keyframes blurIn { to { filter: blur(0px); opacity: 1; } }
+
+        @keyframes revealMask { to { transform: translateX(100%); } }
+
+        @keyframes typing { to { width: 100%; } }
+
+        @keyframes staggeredFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Popular Animation Styles Demo</h1>
+
+        <!-- Fade Variants -->
+        <div class="demo-section">
+            <h2>1. Fade Variants</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Fade In</h3>
+                    <ul class="demo-list" id="fadeIn">
+                        <li>Item 1 - Slowly Appearing</li>
+                        <li>Item 2 - Dhire dhire visible</li>
+                        <li>Item 3 - Smooth fade effect</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('fadeIn', 'fade-in')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Fade In Up</h3>
+                    <ul class="demo-list" id="fadeInUp">
+                        <li>Item 1 - From bottom</li>
+                        <li>Item 2 - Neeche se aana</li>
+                        <li>Item 3 - Upward motion</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('fadeInUp', 'fade-in-up')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Fade In Down</h3>
+                    <ul class="demo-list" id="fadeInDown">
+                        <li>Item 1 - From top</li>
+                        <li>Item 2 - Upar se aana</li>
+                        <li>Item 3 - Downward motion</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('fadeInDown', 'fade-in-down')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Fade In Left/Right</h3>
+                    <ul class="demo-list" id="fadeInSide">
+                        <li>Item 1 - From left side</li>
+                        <li>Item 2 - From right side</li>
+                        <li>Item 3 - Side entries</li>
+                    </ul>
+                    <button class="play-btn" onclick="playFadeSide()">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Variants -->
+        <div class="demo-section">
+            <h2>2. Slide Variants</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Slide Up/Down</h3>
+                    <ul class="demo-list" id="slideVertical">
+                        <li>Item 1 - Slide from bottom</li>
+                        <li>Item 2 - Slide from top</li>
+                        <li>Item 3 - Vertical sliding</li>
+                    </ul>
+                    <button class="play-btn" onclick="playSlideVertical()">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Slide Left/Right</h3>
+                    <ul class="demo-list" id="slideHorizontal">
+                        <li>Item 1 - From right side</li>
+                        <li>Item 2 - From left side</li>
+                        <li>Item 3 - Horizontal motion</li>
+                    </ul>
+                    <button class="play-btn" onclick="playSlideHorizontal()">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Staggered Slide</h3>
+                    <ul class="demo-list" id="staggeredSlide">
+                        <li>Item 1 - First to appear</li>
+                        <li>Item 2 - Second with delay</li>
+                        <li>Item 3 - Third with more delay</li>
+                        <li>Item 4 - Last one</li>
+                    </ul>
+                    <button class="play-btn" onclick="playStaggered()">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zoom Variants -->
+        <div class="demo-section">
+            <h2>3. Zoom Variants</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Zoom In</h3>
+                    <ul class="demo-list" id="zoomIn">
+                        <li>Item 1 - Small to big</li>
+                        <li>Item 2 - Chhota se bada</li>
+                        <li>Item 3 - Scale up effect</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('zoomIn', 'zoom-in')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Zoom Out</h3>
+                    <ul class="demo-list" id="zoomOut">
+                        <li>Item 1 - Big to normal</li>
+                        <li>Item 2 - Bada se normal</li>
+                        <li>Item 3 - Scale down</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('zoomOut', 'zoom-out')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Pop/Scale Bounce</h3>
+                    <ul class="demo-list" id="popScale">
+                        <li>Item 1 - Pop with bounce</li>
+                        <li>Item 2 - Elastic scaling</li>
+                        <li>Item 3 - Bouncy effect</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('popScale', 'pop-scale')">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bounce/Elastic -->
+        <div class="demo-section">
+            <h2>4. Bounce / Elastic</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Bounce In</h3>
+                    <ul class="demo-list" id="bounceIn">
+                        <li>Item 1 - Bounce from bottom</li>
+                        <li>Item 2 - Spring effect</li>
+                        <li>Item 3 - Bouncy entrance</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('bounceIn', 'bounce-in')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Elastic In</h3>
+                    <ul class="demo-list" id="elasticIn">
+                        <li>Item 1 - Elastic stretch</li>
+                        <li>Item 2 - Rubber band effect</li>
+                        <li>Item 3 - Smooth elastic</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('elasticIn', 'elastic-in')">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rotate/Flip -->
+        <div class="demo-section">
+            <h2>5. Rotate / Flip</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Rotate In</h3>
+                    <ul class="demo-list" id="rotateIn">
+                        <li>Item 1 - Rotating entry</li>
+                        <li>Item 2 - Spin effect</li>
+                        <li>Item 3 - Rotation animation</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('rotateIn', 'rotate-in')">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Flip X/Y</h3>
+                    <ul class="demo-list" id="flipEffect">
+                        <li>Item 1 - Horizontal flip</li>
+                        <li>Item 2 - Vertical flip</li>
+                        <li>Item 3 - 3D flip effect</li>
+                    </ul>
+                    <button class="play-btn" onclick="playFlip()">▶ Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modern Professional Effects -->
+        <div class="demo-section">
+            <h2>6. Modern Professional Effects</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Staggered Fade + Slide</h3>
+                    <ul class="demo-list" id="staggeredPro">
+                        <li>Professional Item 1</li>
+                        <li>Professional Item 2</li>
+                        <li>Professional Item 3</li>
+                        <li>Professional Item 4</li>
+                    </ul>
+                    <button class="play-btn" onclick="playStaggeredPro()">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Reveal Mask</h3>
+                    <ul class="demo-list" id="revealMask">
+                        <li class="reveal-mask">Item 1 - Mask reveal</li>
+                        <li class="reveal-mask">Item 2 - Wipe effect</li>
+                        <li class="reveal-mask">Item 3 - Overlay reveal</li>
+                    </ul>
+                    <button class="play-btn" onclick="playRevealMask()">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Typing Effect</h3>
+                    <ul class="demo-list" id="typingEffect">
+                        <li>Item 1 - Typing animation</li>
+                        <li>Item 2 - Letter by letter</li>
+                        <li>Item 3 - Typewriter style</li>
+                    </ul>
+                    <button class="play-btn" onclick="playTyping()">▶ Play</button>
+                </div>
+
+                <div class="demo-item">
+                    <h3>Blur In</h3>
+                    <ul class="demo-list" id="blurIn">
+                        <li>Item 1 - From blurred</li>
+                        <li>Item 2 - To sharp focus</li>
+                        <li>Item 3 - Focus effect</li>
+                    </ul>
+                    <button class="play-btn" onclick="playAnimation('blurIn', 'blur-in')">▶ Play</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function resetAnimation(elementId) {
+            const element = document.getElementById(elementId);
+            const items = element.querySelectorAll('li');
+            items.forEach(item => {
+                item.className = '';
+                item.style.animationDelay = '';
+            });
+        }
+
+        function playAnimation(elementId, animationClass) {
+            resetAnimation(elementId);
+            
+            setTimeout(() => {
+                const items = document.getElementById(elementId).querySelectorAll('li');
+                items.forEach((item, index) => {
+                    item.classList.add(animationClass);
+                    item.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 100);
+        }
+
+        function playFadeSide() {
+            resetAnimation('fadeInSide');
+            
+            setTimeout(() => {
+                const items = document.getElementById('fadeInSide').querySelectorAll('li');
+                items[0].classList.add('fade-in-left');
+                items[1].classList.add('fade-in-right');
+                items[2].classList.add('fade-in-left');
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.3}s`;
+                });
+            }, 100);
+        }
+
+        function playSlideVertical() {
+            resetAnimation('slideVertical');
+            
+            setTimeout(() => {
+                const items = document.getElementById('slideVertical').querySelectorAll('li');
+                items[0].classList.add('slide-up');
+                items[1].classList.add('slide-down');
+                items[2].classList.add('slide-up');
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.3}s`;
+                });
+            }, 100);
+        }
+
+        function playSlideHorizontal() {
+            resetAnimation('slideHorizontal');
+            
+            setTimeout(() => {
+                const items = document.getElementById('slideHorizontal').querySelectorAll('li');
+                items[0].classList.add('slide-left');
+                items[1].classList.add('slide-right');
+                items[2].classList.add('slide-left');
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.3}s`;
+                });
+            }, 100);
+        }
+
+        function playStaggered() {
+            resetAnimation('staggeredSlide');
+            
+            setTimeout(() => {
+                const items = document.getElementById('staggeredSlide').querySelectorAll('li');
+                items.forEach((item, index) => {
+                    item.classList.add('fade-in-up');
+                    item.style.animationDelay = `${index * 0.4}s`;
+                });
+            }, 100);
+        }
+
+        function playFlip() {
+            resetAnimation('flipEffect');
+            
+            setTimeout(() => {
+                const items = document.getElementById('flipEffect').querySelectorAll('li');
+                items[0].classList.add('flip-x');
+                items[1].classList.add('flip-y');
+                items[2].classList.add('flip-x');
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.3}s`;
+                });
+            }, 100);
+        }
+
+        function playStaggeredPro() {
+            resetAnimation('staggeredPro');
+            
+            setTimeout(() => {
+                const items = document.getElementById('staggeredPro').querySelectorAll('li');
+                items.forEach((item, index) => {
+                    item.classList.add('staggered-item');
+                    item.style.animation = `staggeredFade 0.8s ease forwards`;
+                    item.style.animationDelay = `${index * 0.15}s`;
+                });
+            }, 100);
+        }
+
+        function playRevealMask() {
+            const items = document.getElementById('revealMask').querySelectorAll('li');
+            items.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            setTimeout(() => {
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('active');
+                    }, index * 300);
+                });
+            }, 100);
+        }
+
+        function playTyping() {
+            resetAnimation('typingEffect');
+            
+            setTimeout(() => {
+                const items = document.getElementById('typingEffect').querySelectorAll('li');
+                items.forEach((item, index) => {
+                    item.classList.add('typing-effect');
+                    item.style.animationDelay = `${index * 0.8}s`;
+                });
+            }, 100);
+        }
+
+        // Auto-play demo on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => playAnimation('fadeIn', 'fade-in'), 500);
+        });
+    </script>
+</body>
+</html>

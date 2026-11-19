@@ -1,0 +1,44 @@
+
+// @font-face {
+//   font-family: "bahnschrift";
+//   src: url("/fonts/bahnschrift.ttf") format("truetype");
+// }
+
+// @font-face {
+//   font-family: "Gilroy-ExtraBold";
+//   src: url("/fonts/Gilroy-ExtraBold.ttf") format("truetype");
+// }
+
+// @font-face {
+//   font-family: "Gilroy-Bold";
+//   src: url("/fonts/Gilroy-Bold.ttf") format("truetype");
+// }
+
+// @font-face {
+//   font-family: "bahnschrift";
+//   src: url("/fonts/bahnschrift.ttf") format("truetype");
+// }
+
+body {
+  font-family: "bahnschrift", sans-serif !important;
+}
+
+* {
+  font-family: "bahnschrift", sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "bahnschrift", sans-serif !important;
+}
+
+.btn, button {
+  font-family: "bahnschrift", sans-serif !important;
+}
+
+input, textarea, select {
+  font-family: "bahnschrift", sans-serif !important;
+}
+
+p, div, span, a, li, td, th {
+  font-family: "bahnschrift", sans-serif !important;
+}

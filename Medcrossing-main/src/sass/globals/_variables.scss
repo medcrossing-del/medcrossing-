@@ -1,0 +1,43 @@
+
+// Color Variables
+$primary-color: #8B1B1D;
+$primary-gradient: linear-gradient(to right, #B5616C, #8C1A1F);
+$primary-gradient-reverse: linear-gradient(135deg, #8B1B1D 0%, #B5616C 100%);
+$secondary-color: #B5616C;
+$accent-color: #FFDDDE;
+$text-color: #000000;
+$text-secondary: #666666;
+$text-light: #cccccc;
+$text-muted: #888888;
+$border-color: #D7D7D7;
+$border-light: #e0e0e0;
+$bg-primary: #ffffff;
+$bg-secondary: #f8f9fa;
+$bg-tertiary: #f8f1f2;
+$bg-dark: #000000;
+$bg-card: #FAF5F6;
+
+// Container & Layout
+$container-max-width: 1180px;
+$container-padding: 20px;
+
+// Border Radius
+$border-radius-sm: 3.92px;
+$border-radius-md: 10px;
+$border-radius-lg: 15px;
+$border-radius-xl: 20px;
+
+// Spacing
+$section-padding: 80px 0;
+$section-padding-md: 60px 0;
+$section-padding-sm: 40px 0;
+
+// Typography
+$font-size-xl: 40px;
+$font-size-lg: 36px;
+$font-size-md: 18px;
+$font-size-sm: 16px;
+$font-size-xs: 14px;
+
+// Transitions
+$transition-default: 0.3s ease;

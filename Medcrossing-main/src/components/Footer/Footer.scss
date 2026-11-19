@@ -1,0 +1,235 @@
+// @font-face {
+//   font-family: "Gilroy-Regular";
+//   src: url("/fonts/Gilroy-Regular.ttf") format("truetype");
+// }
+
+// @font-face {
+//   font-family: "Gilroy-Bold";
+//   src: url("/fonts/Gilroy-Bold.ttf") format("truetype");
+// }
+
+.footer-section {
+  background-color: #ffffff;
+  // padding: 40px 0;
+  // margin-top: 80px;
+  border-top: 1px solid #e0e0e0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .footer-links {
+    text-align: center;
+    margin-bottom: 30px;
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+
+      .footer-link {
+        font-family: "Gilroy-Regular", sans-serif;
+        font-size: 16px;
+        color: rgba(73, 73, 73, 1);
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #B5616C;
+        }
+      }
+
+      .separator {
+        color: rgba(73, 73, 73, 1);
+        font-size: 14px;
+        margin: 0 5px;
+      }
+    }
+  }
+
+  .social-media {
+    text-align: center;
+    margin-bottom: 30px;
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        background-color: #f8f9fa;
+        border: 1px solid #B5616C;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        .social-icon {
+          width: 18px !important;
+          height: 18px !important;
+          opacity: 0.8;
+          transition: all 0.3s ease;
+        }
+
+        &:hover {
+          background-color: #B5616C;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(181, 97, 108, 0.25);
+
+          .social-icon {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+          }
+        }
+      }
+    }
+  }
+
+  .footer-copyright {
+    text-align: center;
+
+    p {
+      font-family: "Gilroy-Regular", sans-serif;
+      font-size: 14px;
+      color: #050404;
+      margin: 0;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 30px 0;
+    // margin-top: 60px;
+
+    .footer-links {
+      margin-bottom: 25px;
+
+      .footer-nav {
+        flex-direction: column;
+        gap: 10px;
+
+        .separator {
+          display: none;
+        }
+
+        .footer-link {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .social-media {
+      margin-bottom: 25px;
+
+      .social-icons {
+        gap: 12px;
+
+        .social-link {
+          width: 38px;
+          height: 38px;
+          
+          .social-icon {
+            width: 16px !important;
+            height: 16px !important;
+          }
+        }
+      }
+    }
+
+    .footer-copyright {
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-section {
+    padding: 25px 0;
+    // margin-top: 40px;
+
+    .footer-links {
+      margin-bottom: 20px;
+
+      .footer-nav {
+        gap: 8px;
+
+        .footer-link {
+          font-size: 13px;
+        }
+      }
+    }
+
+    .social-media {
+      margin-bottom: 20px;
+
+      .social-icons {
+        gap: 10px;
+
+        .social-link {
+          width: 36px;
+          height: 36px;
+          
+          .social-icon {
+            width: 14px !important;
+            height: 14px !important;
+          }
+        }
+      }
+    }
+
+    .footer-copyright {
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-section {
+    .footer-links {
+      .footer-nav {
+        .footer-link {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .social-media {
+      .social-icons {
+        gap: 8px;
+
+        .social-link {
+          width: 32px;
+          height: 32px;
+          
+          .social-icon {
+            width: 12px !important;
+            height: 12px !important;
+          }
+        }
+      }
+    }
+
+    .footer-copyright {
+      p {
+        font-size: 11px;
+      }
+    }
+  }
+}
