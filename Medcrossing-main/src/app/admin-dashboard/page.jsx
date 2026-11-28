@@ -380,9 +380,6 @@ export default function AdminDashboard() {
   const verifiedPatientCount = patients.filter(
     (patient) => patient.emailVerified === true,
   ).length;
-  const hasEmailVerificationData = patients.some(
-    (patient) => typeof patient.emailVerified === "boolean",
-  );
   const recentlyRegisteredCount = patients.filter((patient) => {
     if (!patient.createdAt) return false;
     const createdAt = new Date(patient.createdAt);
@@ -1935,24 +1932,20 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {!patientsLoading && patients.length > 0 && (
-              <div className="patient-summary-grid">
-                <div className="patient-summary-card">
-                  <span className="patient-summary-icon"><FontAwesomeIcon icon={faUsers} /></span>
-                  <div><strong>{patients.length}</strong><span>Total Patients</span></div>
-                </div>
-                {hasEmailVerificationData && (
-                  <div className="patient-summary-card">
-                    <span className="patient-summary-icon verified"><FontAwesomeIcon icon={faCheckCircle} /></span>
-                    <div><strong>{verifiedPatientCount}</strong><span>Verified Emails</span></div>
-                  </div>
-                )}
-                <div className="patient-summary-card">
-                  <span className="patient-summary-icon recent"><FontAwesomeIcon icon={faClock} /></span>
-                  <div><strong>{recentlyRegisteredCount}</strong><span>Recently Registered <small>(30 days)</small></span></div>
-                </div>
+            <div className="patient-summary-grid">
+              <div className="patient-summary-card">
+                <span className="patient-summary-icon"><FontAwesomeIcon icon={faUsers} /></span>
+                <div><strong>{patients.length}</strong><span>Total Patients</span></div>
               </div>
-            )}
+              <div className="patient-summary-card">
+                <span className="patient-summary-icon verified"><FontAwesomeIcon icon={faCheckCircle} /></span>
+                <div><strong>{verifiedPatientCount}</strong><span>Verified Emails</span></div>
+              </div>
+              <div className="patient-summary-card">
+                <span className="patient-summary-icon recent"><FontAwesomeIcon icon={faClock} /></span>
+                <div><strong>{recentlyRegisteredCount}</strong><span>Recently Registered <small>(30 days)</small></span></div>
+              </div>
+            </div>
 
             <div className="doctors-body patient-table-body">
               {patientsLoading ? (

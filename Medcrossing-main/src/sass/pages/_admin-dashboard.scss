@@ -13,7 +13,7 @@ $admin-success: #10b981;
 $admin-danger: #ef4444;
 $admin-warning: #f59e0b;
 $admin-info: #3b82f6;
-$admin-bg: #f0f2f5;
+$admin-bg: #f5f7fb;
 $admin-card-bg: #ffffff;
 $admin-text-primary: #1e293b;
 $admin-text-secondary: #64748b;
@@ -554,34 +554,73 @@ $admin-gradient-end: #d4343a;
           font-weight: 600;
         }
 
-        .patient-registrations-section {
+        @at-root .admin-dashboard .patient-registrations-section {
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
           .patient-registrations-header {
             background: #fff;
+
+            .doctors-title {
+              color: #0f172a;
+              font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+              font-size: 1.4rem;
+              font-weight: 700;
+              letter-spacing: -0.02em;
+            }
           }
 
           .patient-search {
             display: flex;
             align-items: center;
             gap: 10px;
-            width: min(100%, 360px);
-            padding: 10px 14px;
-            color: $admin-text-muted;
-            background: #f8fafc;
+            width: min(100%, 380px);
+            min-width: 220px;
+            padding: 11px 14px;
+            color: #64748b;
+            background: #fff;
             border: 1px solid $admin-border;
-            border-radius: 10px;
+            border-radius: 11px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
             &:focus-within {
               border-color: $admin-info;
               box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
             }
 
+            > svg {
+              flex: 0 0 auto;
+              font-size: 0.9rem;
+            }
+
             input {
               width: 100%;
+              min-width: 0;
               border: 0;
               outline: 0;
               background: transparent;
               color: $admin-text-primary;
-              font: inherit;
+              font: 400 0.9rem/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+              &::placeholder {
+                color: $admin-text-muted;
+              }
+            }
+          }
+
+          .reg-alert {
+            margin: 16px 28px 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+
+            &.reg-alert-danger {
+              border: 1px solid #fecaca;
+              color: #991b1b;
+              background: #fef2f2;
+            }
+
+            @media (max-width: 600px) {
+              margin: 16px 16px 0;
             }
           }
 
@@ -589,9 +628,13 @@ $admin-gradient-end: #d4343a;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
-            padding: 20px 28px 0;
+            padding: 24px 28px 0;
 
-            @media (max-width: 700px) {
+            @media (max-width: 900px) {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (max-width: 600px) {
               grid-template-columns: 1fr;
               padding: 16px;
             }
@@ -600,19 +643,21 @@ $admin-gradient-end: #d4343a;
           .patient-summary-card {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px;
-            background: #fff;
+            gap: 15px;
+            min-height: 104px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff 0%, #fbfdff 100%);
             border: 1px solid $admin-border;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            border-radius: 14px;
+            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.045);
 
             .patient-summary-icon {
               display: grid;
               place-items: center;
-              width: 38px;
-              height: 38px;
-              border-radius: 10px;
+              width: 44px;
+              height: 44px;
+              flex: 0 0 44px;
+              border-radius: 12px;
               color: $admin-info;
               background: rgba(59, 130, 246, 0.1);
 
@@ -626,12 +671,15 @@ $admin-gradient-end: #d4343a;
 
             strong {
               color: $admin-text-primary;
-              font-size: 1.25rem;
+              font-size: 1.55rem;
+              font-weight: 700;
+              line-height: 1.15;
             }
 
             div > span {
               color: $admin-text-secondary;
-              font-size: 0.78rem;
+              font-size: 0.82rem;
+              margin-top: 5px;
             }
 
             small {
@@ -640,12 +688,13 @@ $admin-gradient-end: #d4343a;
           }
 
           .patient-table-body {
-            margin: 20px 28px 28px;
+            margin: 24px 28px 28px;
             border: 1px solid $admin-border;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
+            background: #fff;
 
-            @media (max-width: 700px) {
+            @media (max-width: 600px) {
               margin: 16px;
             }
           }
@@ -656,33 +705,37 @@ $admin-gradient-end: #d4343a;
 
           .patient-registrations-table {
             width: 100%;
-            min-width: 620px;
+            min-width: 640px;
             border-collapse: collapse;
             color: $admin-text-primary;
 
             th {
-              padding: 14px 18px;
-              color: $admin-text-secondary;
+              padding: 15px 20px;
+              color: #64748b;
               background: #f8fafc;
               border-bottom: 1px solid $admin-border;
-              font-size: 0.76rem;
+              font-size: 0.72rem;
               font-weight: 700;
-              letter-spacing: 0.04em;
+              letter-spacing: 0.06em;
               text-align: left;
               text-transform: uppercase;
             }
 
             td {
-              padding: 16px 18px;
+              padding: 17px 20px;
               border-bottom: 1px solid #eef2f7;
               font-size: 0.9rem;
+              vertical-align: middle;
             }
 
             tbody tr {
-              transition: background 0.2s ease;
-              &:nth-child(even) { background: #fbfcfe; }
-              &:hover { background: #f1f7fc; }
+              transition: background-color 0.18s ease;
+              &:hover { background: #f8fbff; }
               &:last-child td { border-bottom: 0; }
+            }
+
+            @media (max-width: 600px) {
+              min-width: 600px;
             }
           }
 
@@ -707,7 +760,10 @@ $admin-gradient-end: #d4343a;
           }
 
           .patient-email {
+            display: inline-block;
+            max-width: 100%;
             color: $admin-text-secondary;
+            overflow-wrap: anywhere;
             text-decoration: none;
             &:hover { color: $admin-info; text-decoration: underline; }
           }
@@ -717,18 +773,33 @@ $admin-gradient-end: #d4343a;
             align-items: center;
             gap: 7px;
             padding: 9px 13px;
-            border: 0;
+            border: 1px solid $admin-accent;
             border-radius: 8px;
             color: #fff;
             background: $admin-accent;
             font-weight: 600;
+            white-space: nowrap;
             cursor: pointer;
-            transition: all 0.2s ease;
-            &:hover, &:focus-visible { background: #6f1215; box-shadow: 0 0 0 3px rgba(140, 24, 27, 0.18); }
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            &:hover, &:focus-visible { background: #6f1215; box-shadow: 0 0 0 3px rgba(140, 24, 27, 0.15); }
+            &:hover { transform: translateY(-1px); }
+            &:focus-visible { outline: 2px solid $admin-info; outline-offset: 2px; }
+          }
+
+          @media (max-width: 600px) {
+            .patient-registrations-header {
+              padding: 18px 16px;
+              align-items: stretch;
+            }
+
+            .patient-search {
+              width: 100%;
+              min-width: 0;
+            }
           }
         }
 
-        .patient-config-alert {
+        @at-root .admin-dashboard .patient-config-alert {
           display: flex;
           align-items: flex-start;
           gap: 10px;
@@ -743,7 +814,7 @@ $admin-gradient-end: #d4343a;
           @media (max-width: 700px) { margin: 16px 16px 0; }
         }
 
-        .patient-email-modal {
+        @at-root .admin-dashboard .patient-email-modal {
           width: min(100%, 560px);
           padding: 24px;
           border-radius: 16px;
@@ -799,7 +870,7 @@ $admin-gradient-end: #d4343a;
           textarea { resize: vertical; }
         }
 
-        .patient-email-recipient {
+        @at-root .admin-dashboard .patient-email-recipient {
           display: flex;
           flex-direction: column;
           gap: 3px;
@@ -811,7 +882,7 @@ $admin-gradient-end: #d4343a;
           span { font-size: 0.86rem; }
         }
 
-        .patient-email-error {
+        @at-root .admin-dashboard .patient-email-error {
           margin-top: 12px;
           padding: 10px 12px;
           border-radius: 8px;
@@ -820,7 +891,7 @@ $admin-gradient-end: #d4343a;
           font-size: 0.84rem;
         }
 
-        .patient-email-modal-actions {
+        @at-root .admin-dashboard .patient-email-modal-actions {
           display: flex;
           justify-content: flex-end;
           gap: 10px;
@@ -835,13 +906,13 @@ $admin-gradient-end: #d4343a;
           }
         }
 
-        .patient-email-cancel {
+        @at-root .admin-dashboard .patient-email-cancel {
           border: 1px solid $admin-border;
           color: $admin-text-secondary;
           background: #fff;
         }
 
-        .patient-email-submit {
+        @at-root .admin-dashboard .patient-email-submit {
           border: 0;
           color: #fff;
           background: $admin-accent;
