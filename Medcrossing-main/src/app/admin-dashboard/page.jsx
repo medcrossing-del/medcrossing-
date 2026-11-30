@@ -109,6 +109,18 @@ export default function AdminDashboard() {
   const [emailConfigured, setEmailConfigured] = useState(true);
   const [patientSearch, setPatientSearch] = useState("");
   const [emailPatient, setEmailPatient] = useState(null);
+  const [editingPatient, setEditingPatient] = useState(null);
+  const [patientEditData, setPatientEditData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
+  });
+  const [patientEditError, setPatientEditError] = useState("");
+  const [patientEditSaving, setPatientEditSaving] = useState(false);
+  const [patientToDelete, setPatientToDelete] = useState(null);
+  const [patientDeleteError, setPatientDeleteError] = useState("");
+  const [patientDeleteSaving, setPatientDeleteSaving] = useState(false);
   const [emailSubject, setEmailSubject] = useState("");
   const [emailMessage, setEmailMessage] = useState("");
   const [emailSending, setEmailSending] = useState(false);
@@ -319,6 +331,88 @@ export default function AdminDashboard() {
       setPatientsError(error.message || "Unable to load patient registrations.");
     } finally {
       setPatientsLoading(false);
+    }
+  };
+
+  const openPatientEditModal = (patient) => {
+    const nameParts = String(patient.name || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    setEditingPatient(patient);
+    setPatientEditData({
+      firstName: patient.firstName || nameParts[0] || "",
+      lastName: patient.lastName || nameParts.slice(1).join(" "),
+      email: patient.email || "",
+      phoneNumber: patient.phoneNumber || "",
+    });
+    setPatientEditError("");
+  };
+
+  const savePatientEdits = async (event) => {
+    event.preventDefault();
+    if (!editingPatient) return;
+
+    setPatientEditError("");
+    setPatientEditSaving(true);
+    try {
+      const response = await fetch("/api/admin/patient-registrations", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          patientId: editingPatient.id,
+          ...patientEditData,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to update patient registration.");
+      }
+
+      setPatients((currentPatients) =>
+        currentPatients
+          .map((patient) =>
+            patient.id === result.patient.id ? result.patient : patient,
+          )
+          .sort((a, b) => a.name.localeCompare(b.name)),
+      );
+      setEditingPatient(null);
+      showSuccessMessage("Patient registration updated successfully.");
+    } catch (error) {
+      console.error("Error updating patient registration:", error);
+      setPatientEditError(error.message || "Unable to update patient registration.");
+    } finally {
+      setPatientEditSaving(false);
+    }
+  };
+
+  const confirmDeletePatient = async () => {
+    if (!patientToDelete) return;
+
+    setPatientDeleteError("");
+    setPatientDeleteSaving(true);
+    try {
+      const response = await fetch("/api/admin/patient-registrations", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId: patientToDelete.id }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to delete patient registration.");
+      }
+
+      setPatients((currentPatients) =>
+        currentPatients.filter((patient) => patient.id !== patientToDelete.id),
+      );
+      setPatientCount((currentCount) => Math.max(0, currentCount - 1));
+      setPatientToDelete(null);
+      showSuccessMessage("Patient account and profile deleted. Related records were retained.");
+    } catch (error) {
+      console.error("Error deleting patient registration:", error);
+      setPatientDeleteError(error.message || "Unable to delete patient registration.");
+    } finally {
+      setPatientDeleteSaving(false);
     }
   };
 
@@ -1966,7 +2060,12 @@ export default function AdminDashboard() {
                 <div className="patient-table-scroll">
                   <table className="patient-registrations-table">
                     <thead>
-                      <tr><th>Patient</th><th>Email Address</th><th>Actions</th></tr>
+                      <tr>
+                        <th>Patient</th>
+                        <th>Email Address</th>
+                        <th>Phone Number</th>
+                        <th>Actions</th>
+                      </tr>
                     </thead>
                     <tbody>
                       {filteredPatients.map((patient) => (
@@ -1978,11 +2077,38 @@ export default function AdminDashboard() {
                             </div>
                           </td>
                           <td><a className="patient-email" href={`mailto:${patient.email}`}>{patient.email}</a></td>
-                          <td>
-                            <button className="patient-email-button" onClick={() => openPatientEmailModal(patient)}>
-                              <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
-                              Send Email
-                            </button>
+                          <td>{patient.phoneNumber || "—"}</td>
+                          <td className="patient-actions-cell">
+                            <div className="patient-row-actions">
+                              <button
+                                className="patient-email-button"
+                                onClick={() => openPatientEmailModal(patient)}
+                              >
+                                <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
+                                Send Email
+                              </button>
+                              <button
+                                className="patient-row-action patient-row-edit"
+                                onClick={() => openPatientEditModal(patient)}
+                                aria-label={`Edit ${patient.name}`}
+                                title="Edit patient"
+                              >
+                                <FontAwesomeIcon icon={faEdit} aria-hidden="true" />
+                                Edit
+                              </button>
+                              <button
+                                className="patient-row-action patient-row-delete"
+                                onClick={() => {
+                                  setPatientToDelete(patient);
+                                  setPatientDeleteError("");
+                                }}
+                                aria-label={`Delete ${patient.name}`}
+                                title="Delete patient"
+                              >
+                                <FontAwesomeIcon icon={faTrash} aria-hidden="true" />
+                                Delete
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))}
@@ -2056,6 +2182,163 @@ export default function AdminDashboard() {
                 >
                   <FontAwesomeIcon icon={faEnvelope} />
                   {emailSending ? "Sending..." : "Send Email"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {editingPatient && (
+          <div
+            className="patient-modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="patient-edit-title"
+          >
+            <form className="patient-edit-modal" onSubmit={savePatientEdits}>
+              <div className="patient-edit-modal-header">
+                <div>
+                  <span className="patient-email-modal-kicker">MedCrossing</span>
+                  <h2 id="patient-edit-title">Edit Patient</h2>
+                </div>
+                <button
+                  type="button"
+                  className="patient-email-modal-close"
+                  onClick={() => setEditingPatient(null)}
+                  disabled={patientEditSaving}
+                  aria-label="Close edit dialog"
+                >
+                  <FontAwesomeIcon icon={faTimes} />
+                </button>
+              </div>
+              {patientEditError && (
+                <div className="patient-email-error" role="alert">{patientEditError}</div>
+              )}
+              <div className="patient-edit-fields">
+                <div>
+                  <label htmlFor="patient-edit-first-name">First name</label>
+                  <input
+                    id="patient-edit-first-name"
+                    autoComplete="given-name"
+                    value={patientEditData.firstName}
+                    onChange={(event) =>
+                      setPatientEditData((current) => ({
+                        ...current,
+                        firstName: event.target.value,
+                      }))
+                    }
+                    required
+                    maxLength={100}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="patient-edit-last-name">Last name</label>
+                  <input
+                    id="patient-edit-last-name"
+                    autoComplete="family-name"
+                    value={patientEditData.lastName}
+                    onChange={(event) =>
+                      setPatientEditData((current) => ({
+                        ...current,
+                        lastName: event.target.value,
+                      }))
+                    }
+                    required
+                    maxLength={100}
+                  />
+                </div>
+              </div>
+              <label htmlFor="patient-edit-email">Email address</label>
+              <input
+                id="patient-edit-email"
+                type="email"
+                autoComplete="email"
+                value={patientEditData.email}
+                onChange={(event) =>
+                  setPatientEditData((current) => ({
+                    ...current,
+                    email: event.target.value,
+                  }))
+                }
+                required
+                maxLength={254}
+              />
+              <label htmlFor="patient-edit-phone">Phone number</label>
+              <input
+                id="patient-edit-phone"
+                type="tel"
+                autoComplete="tel"
+                value={patientEditData.phoneNumber}
+                onChange={(event) =>
+                  setPatientEditData((current) => ({
+                    ...current,
+                    phoneNumber: event.target.value,
+                  }))
+                }
+                maxLength={30}
+              />
+              <div className="patient-email-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => setEditingPatient(null)}
+                  disabled={patientEditSaving}
+                  className="patient-email-cancel"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={patientEditSaving}
+                  className="patient-email-submit"
+                >
+                  <FontAwesomeIcon icon={faSave} />
+                  {patientEditSaving ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {patientToDelete && (
+          <div
+            className="patient-modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="patient-delete-title"
+          >
+            <div className="patient-delete-modal">
+              <div className="patient-delete-icon">
+                <FontAwesomeIcon icon={faTrash} aria-hidden="true" />
+              </div>
+              <h2 id="patient-delete-title">Delete patient account?</h2>
+              <p>
+                This permanently deletes <strong>{patientToDelete.name}</strong>&apos;s
+                Firebase account and patient profile.
+              </p>
+              <p className="patient-delete-retention">
+                Appointments, consultations, health records, uploads, and payment
+                history will be retained.
+              </p>
+              {patientDeleteError && (
+                <div className="patient-email-error" role="alert">{patientDeleteError}</div>
+              )}
+              <div className="patient-email-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => setPatientToDelete(null)}
+                  disabled={patientDeleteSaving}
+                  className="patient-email-cancel"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmDeletePatient}
+                  disabled={patientDeleteSaving}
+                  className="patient-delete-confirm"
+                >
+                  <FontAwesomeIcon icon={faTrash} />
+                  {patientDeleteSaving ? "Deleting..." : "Delete Patient"}
                 </button>
               </div>
             </div>

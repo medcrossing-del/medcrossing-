@@ -705,7 +705,7 @@ $admin-gradient-end: #d4343a;
 
           .patient-registrations-table {
             width: 100%;
-            min-width: 640px;
+            min-width: 980px;
             border-collapse: collapse;
             color: $admin-text-primary;
 
@@ -735,7 +735,7 @@ $admin-gradient-end: #d4343a;
             }
 
             @media (max-width: 600px) {
-              min-width: 600px;
+              min-width: 900px;
             }
           }
 
@@ -786,6 +786,62 @@ $admin-gradient-end: #d4343a;
             &:focus-visible { outline: 2px solid $admin-info; outline-offset: 2px; }
           }
 
+          .patient-actions-cell {
+            min-width: 365px;
+          }
+
+          .patient-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+          }
+
+          .patient-row-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 8px 11px;
+            border: 1px solid $admin-border;
+            border-radius: 8px;
+            color: $admin-text-secondary;
+            background: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+            &:focus-visible {
+              outline: 2px solid $admin-info;
+              outline-offset: 2px;
+            }
+
+            &:disabled {
+              opacity: 0.55;
+              cursor: not-allowed;
+            }
+          }
+
+          .patient-row-edit {
+            &:hover:not(:disabled) {
+              color: #1d4ed8;
+              border-color: #bfdbfe;
+              background: #eff6ff;
+            }
+          }
+
+          .patient-row-delete {
+            color: #b91c1c;
+
+            &:hover:not(:disabled) {
+              color: #991b1b;
+              border-color: #fecaca;
+              background: #fef2f2;
+            }
+          }
+
           @media (max-width: 600px) {
             .patient-registrations-header {
               padding: 18px 16px;
@@ -796,6 +852,159 @@ $admin-gradient-end: #d4343a;
               width: 100%;
               min-width: 0;
             }
+          }
+        }
+
+        @at-root .admin-dashboard .patient-modal-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2100;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          background: rgba(15, 23, 42, 0.58);
+          backdrop-filter: blur(3px);
+        }
+
+        @at-root .admin-dashboard .patient-edit-modal,
+        .admin-dashboard .patient-delete-modal {
+          width: min(100%, 560px);
+          max-height: calc(100vh - 40px);
+          overflow-y: auto;
+          padding: 24px;
+          border: 1px solid rgba(226, 232, 240, 0.9);
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+        }
+
+        @at-root .admin-dashboard .patient-edit-modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 14px;
+
+          h2 {
+            margin: 3px 0 0;
+            color: $admin-text-primary;
+            font-size: 1.35rem;
+          }
+        }
+
+        @at-root .admin-dashboard .patient-edit-modal {
+          label {
+            display: block;
+            margin: 14px 0 6px;
+            color: $admin-text-primary;
+            font-size: 0.85rem;
+            font-weight: 600;
+          }
+
+          input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid $admin-border;
+            border-radius: 9px;
+            outline: 0;
+            color: $admin-text-primary;
+            background: #fff;
+            font: inherit;
+
+            &:focus {
+              border-color: $admin-info;
+              box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+            }
+          }
+
+          .patient-edit-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+
+            label {
+              margin-top: 0;
+            }
+          }
+
+          @media (max-width: 520px) {
+            padding: 18px;
+
+            .patient-edit-fields {
+              grid-template-columns: 1fr;
+            }
+          }
+        }
+
+        @at-root .admin-dashboard .patient-delete-modal {
+          width: min(100%, 480px);
+          text-align: center;
+
+          h2 {
+            margin: 12px 0 8px;
+            color: $admin-text-primary;
+            font-size: 1.25rem;
+          }
+
+          p {
+            margin: 0;
+            color: $admin-text-secondary;
+            font-size: 0.9rem;
+            line-height: 1.55;
+          }
+
+          .patient-delete-retention {
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 9px;
+            color: #475569;
+            background: #f8fafc;
+            font-size: 0.82rem;
+          }
+
+          .patient-email-modal-actions {
+            margin-top: 20px;
+          }
+        }
+
+        @at-root .admin-dashboard .patient-delete-icon {
+          display: grid;
+          place-items: center;
+          width: 46px;
+          height: 46px;
+          margin: 0 auto;
+          border-radius: 50%;
+          color: #b91c1c;
+          background: #fef2f2;
+        }
+
+        @at-root .admin-dashboard .patient-delete-confirm {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 10px 16px;
+          border: 1px solid #b91c1c;
+          border-radius: 8px;
+          color: #fff;
+          background: #b91c1c;
+          font-weight: 600;
+          cursor: pointer;
+
+          &:hover:not(:disabled) {
+            border-color: #991b1b;
+            background: #991b1b;
+          }
+
+          &:focus-visible {
+            outline: 2px solid $admin-info;
+            outline-offset: 2px;
+          }
+
+          &:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
           }
         }
 
