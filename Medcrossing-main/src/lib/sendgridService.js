@@ -175,6 +175,19 @@ export const sendPaymentConfirmationEmail = async (paymentData) => {
       };
     }
 
+    const formatAmount = () => {
+      const amount = Number(paymentData.amount || 0);
+      if (paymentData.currency?.toUpperCase() === "PKR") {
+        return `Rs. ${amount.toLocaleString()}`;
+      }
+      if (paymentData.isVipAppointment) {
+        return `$${(amount / 100).toFixed(2)}`;
+      }
+      return `Rs. ${Number(
+        paymentData.consultationFee || Math.round((amount / 100) * 280),
+      ).toLocaleString()}`;
+    };
+    const formattedAmount = formatAmount();
 
     const msg = {
       to: paymentData.patientEmail,
@@ -217,14 +230,14 @@ export const sendPaymentConfirmationEmail = async (paymentData) => {
                     <p>Great news! Your payment has been successfully processed. Here are your transaction details:</p>
 
                     <div class="amount-highlight">
-                        Amount Paid: ${paymentData.isVipAppointment ? `$${(paymentData.amount / 100).toFixed(2)}` : `Rs. ${Number(paymentData.consultationFee || Math.round(paymentData.amount / 100 * 280)).toLocaleString()}`}
+                        Amount Paid: ${formattedAmount}
                     </div>
 
                     <div class="transaction-details">
                         <h3 style="margin-top: 0; color: #28a745;">💳 Transaction Details</h3>
                         <table style="width: 100%; border-collapse: collapse;">
                             <tr><td style="padding: 8px 0; font-weight: bold; width: 40%;">Transaction ID:</td><td style="font-family: monospace; background: #e9ecef; padding: 4px 8px; border-radius: 4px;">${paymentData.transactionId}</td></tr>
-                            <tr><td style="padding: 8px 0; font-weight: bold;">Amount:</td><td style="color: #28a745; font-weight: bold; font-size: 18px;">${paymentData.isVipAppointment ? `$${(paymentData.amount / 100).toFixed(2)}` : `Rs. ${Number(paymentData.consultationFee || Math.round(paymentData.amount / 100 * 280)).toLocaleString()}`}</td></tr>
+                            <tr><td style="padding: 8px 0; font-weight: bold;">Amount:</td><td style="color: #28a745; font-weight: bold; font-size: 18px;">${formattedAmount}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Date & Time:</td><td>${new Date().toLocaleString()}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Payment Method:</td><td>${paymentData.paymentMethod || "Credit Card"}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Status:</td><td><span style="color: #28a745; font-weight: bold;">✅ SUCCESSFUL</span></td></tr>

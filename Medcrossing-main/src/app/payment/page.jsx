@@ -741,7 +741,8 @@ const elementOptions = {
                 paymentMethod: "EasyPaisa",
                 appointmentDate: selectedDate,
                 appointmentTime: selectedTime,
-                amount: amount,
+                amount: payfastAmountPkr,
+                currency: "PKR",
                 transactionId: `easypaisa_${Date.now()}`,
               }),
             });

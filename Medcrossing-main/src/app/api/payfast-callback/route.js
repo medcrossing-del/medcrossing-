@@ -339,6 +339,7 @@ export async function POST(request) {
                                         patientEmail: communicationPatientEmail,
                                         patientName: communicationPatientName,
                                         amount: paymentRecord.amount,
+                                        currency: "PKR",
                                         transactionId: txnId,
                                         doctorName: communicationDoctorName,
                                         appointmentDate: commsData?.appointmentDate || mergedAppointmentData.appointmentDate,

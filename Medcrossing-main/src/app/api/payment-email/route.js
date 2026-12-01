@@ -16,6 +16,7 @@ export async function POST(request) {
       appointmentDate, 
       appointmentTime, 
       amount, 
+      currency,
       transactionId, 
       errorMessage,
       paymentMethod = "Credit Card"
@@ -59,7 +60,8 @@ export async function POST(request) {
         doctorName: doctorName || "Doctor",
         appointmentDate: appointmentDate || "To be confirmed",
         appointmentTime: appointmentTime || "To be confirmed",
-        amount: amount || 0,
+        amount: amount ?? 0,
+        currency,
         transactionId: transactionId || `demo_${Date.now()}`,
         paymentMethod
       });
@@ -131,6 +133,7 @@ async function sendPaymentSuccessEmail(paymentData) {
       appointmentDate: paymentData.appointmentDate,
       appointmentTime: paymentData.appointmentTime,
       amount: paymentData.amount,
+      currency: paymentData.currency,
       transactionId: paymentData.transactionId,
       paymentMethod: paymentData.paymentMethod || "Credit Card"
     });
