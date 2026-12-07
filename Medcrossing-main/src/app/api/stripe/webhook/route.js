@@ -428,6 +428,9 @@ export async function POST(request) {
                 appointmentTime: properAppointmentTime,
                 duration: appointmentDataFromMeta?.duration || "15 Min",
                 amount: paymentIntent.amount,
+                currency: paymentIntent.currency?.toUpperCase() || "USD",
+                consultationFee: appointmentDataFromMeta?.consultationFee,
+                isVipAppointment: appointmentDataFromMeta?.isVipAppointment === "true",
                 transactionId: paymentIntent.id,
                 appointmentId: appointmentId,
                 paymentMethod: "Credit Card"

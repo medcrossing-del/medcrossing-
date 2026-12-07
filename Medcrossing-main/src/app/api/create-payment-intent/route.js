@@ -234,6 +234,8 @@ export async function POST(request) {
       appointmentTime: metadataAppointmentTime,
       reason: appointmentData?.reason || "General Consultation", // Add reason field
       amount: amount,
+      consultationFee: appointmentData?.consultationFee ?? "",
+      isVipAppointment: String(!!appointmentData?.isVipAppointment),
       demo_mode: "false",
     };
 
@@ -718,6 +720,12 @@ export async function PUT(request) {
             appointmentTime: properAppointmentTime,
             duration: properDuration,
             amount: appointmentData?.amount || appointmentData?.amountPkr || 5000,
+            currency: (
+              appointmentData?.currency ||
+              (payment_provider === "payfast_pakistan" ? "PKR" : "USD")
+            ).toUpperCase(),
+            consultationFee: appointmentData?.consultationFee,
+            isVipAppointment: appointmentData?.isVipAppointment,
             transactionId: resolvedPaymentIntentId,
             appointmentId: finalAppointmentId,
             paymentMethod: appointmentData?.paymentMethod || (payment_provider === "payfast_pakistan" ? "PayFast Pakistan" : "Credit Card")

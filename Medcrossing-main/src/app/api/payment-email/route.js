@@ -17,6 +17,8 @@ export async function POST(request) {
       appointmentTime, 
       amount, 
       currency,
+      consultationFee,
+      isVipAppointment,
       transactionId, 
       errorMessage,
       paymentMethod = "Credit Card"
@@ -62,6 +64,8 @@ export async function POST(request) {
         appointmentTime: appointmentTime || "To be confirmed",
         amount: amount ?? 0,
         currency,
+        consultationFee,
+        isVipAppointment,
         transactionId: transactionId || `demo_${Date.now()}`,
         paymentMethod
       });
@@ -134,6 +138,8 @@ async function sendPaymentSuccessEmail(paymentData) {
       appointmentTime: paymentData.appointmentTime,
       amount: paymentData.amount,
       currency: paymentData.currency,
+      consultationFee: paymentData.consultationFee,
+      isVipAppointment: paymentData.isVipAppointment,
       transactionId: paymentData.transactionId,
       paymentMethod: paymentData.paymentMethod || "Credit Card"
     });

@@ -3,6 +3,31 @@ import sgMail from '@sendgrid/mail';
 // Choose a verified sender address (Single Sender or authenticated domain)
 const FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || 'medcrossing@gmail.com';
 
+const formatPaymentAmount = (paymentData) => {
+  const amount = Number(paymentData.amount || 0);
+  const isVipAppointment =
+    paymentData.isVipAppointment === true ||
+    paymentData.isVipAppointment === "true";
+  if (isVipAppointment) {
+    return `$${(amount / 100).toFixed(2)}`;
+  }
+  const consultationFee = Number(paymentData.consultationFee);
+  if (
+    paymentData.consultationFee !== undefined &&
+    paymentData.consultationFee !== null &&
+    paymentData.consultationFee !== "" &&
+    Number.isFinite(consultationFee)
+  ) {
+    return `Rs. ${consultationFee.toLocaleString()}`;
+  }
+  if (paymentData.currency?.toUpperCase() === "PKR") {
+    return `Rs. ${amount.toLocaleString()}`;
+  }
+  return `Rs. ${Number(
+    Math.round((amount / 100) * 280),
+  ).toLocaleString()}`;
+};
+
 // Set SendGrid API key from environment variable
 if (!process.env.SENDGRID_API_KEY) {
   console.error("❌ SENDGRID_API_KEY environment variable is not set!");
@@ -70,6 +95,7 @@ export const sendAppointmentConfirmationToPatient = async (appointmentData) => {
 export const sendAppointmentConfirmationToDoctor = async (appointmentData) => {
   try {
 
+    const formattedFee = formatPaymentAmount(appointmentData);
     const msg = {
       to: appointmentData.doctorEmail,
       from: FROM_EMAIL,
@@ -118,7 +144,7 @@ export const sendAppointmentConfirmationToDoctor = async (appointmentData) => {
                             <tr><td style="padding: 8px 0; font-weight: bold; width: 30%;">Date:</td><td>${appointmentData.appointmentDate}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Time:</td><td>${appointmentData.appointmentTime}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Duration:</td><td>${appointmentData.duration || '15 minutes'}</td></tr>
-                            <tr><td style="padding: 8px 0; font-weight: bold;">Fee:</td><td>${appointmentData.isVipAppointment ? `$${(appointmentData.amount / 100).toFixed(2)}` : `Rs. ${Number(appointmentData.consultationFee || Math.round(appointmentData.amount / 100 * 280)).toLocaleString()}`}</td></tr>
+                            <tr><td style="padding: 8px 0; font-weight: bold;">Fee:</td><td>${formattedFee}</td></tr>
                             <tr><td style="padding: 8px 0; font-weight: bold;">Transaction ID:</td><td>${appointmentData.transactionId}</td></tr>
                         </table>
                     </div>
@@ -175,19 +201,7 @@ export const sendPaymentConfirmationEmail = async (paymentData) => {
       };
     }
 
-    const formatAmount = () => {
-      const amount = Number(paymentData.amount || 0);
-      if (paymentData.currency?.toUpperCase() === "PKR") {
-        return `Rs. ${amount.toLocaleString()}`;
-      }
-      if (paymentData.isVipAppointment) {
-        return `$${(amount / 100).toFixed(2)}`;
-      }
-      return `Rs. ${Number(
-        paymentData.consultationFee || Math.round((amount / 100) * 280),
-      ).toLocaleString()}`;
-    };
-    const formattedAmount = formatAmount();
+    const formattedAmount = formatPaymentAmount(paymentData);
 
     const msg = {
       to: paymentData.patientEmail,

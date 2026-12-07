@@ -469,6 +469,9 @@ const elementOptions = {
                   appointmentDate: appointmentDate,
                   appointmentTime: appointmentTime,
                   amount: amount,
+                  currency: "USD",
+                  consultationFee: appointmentDataForStorage.consultationFee,
+                  isVipAppointment: appointmentDataForStorage.isVipAppointment,
                   transactionId: paymentIntentId,
                   paymentMethod: "Demo Card Payment"
                 }),
@@ -662,6 +665,9 @@ const elementOptions = {
               appointmentDate: appointmentDate,
               appointmentTime: appointmentTime,
               amount: amount,
+              currency: "USD",
+              consultationFee: appointmentFormData.consultationFee,
+              isVipAppointment: appointmentFormData.isVipAppointment,
               transactionId: result.paymentIntent.id,
             }),
           });
