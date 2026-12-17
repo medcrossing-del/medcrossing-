@@ -5,9 +5,6 @@ import SuccessMessage from "../SuccessMessage/SuccessMessage";
 import LogoutModal from "../LogoutModal/LogoutModal";
 import { useSuccessMessage } from "../../hooks/useSuccessMessage";
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
-
 const Logout = ({ className = "", style = {} }) => {
   const { showSuccessMessage } = useSuccessMessage();
   const [showModal, setShowModal] = useState(false);
@@ -69,11 +66,6 @@ const Logout = ({ className = "", style = {} }) => {
           e.currentTarget.style.color = "#dc3545";
         }}
       >
-        <FontAwesomeIcon 
-          icon={faSignOutAlt} 
-          className="me-2" 
-          style={{ fontSize: "16px" }}
-        />
         Logout
       </button>
 

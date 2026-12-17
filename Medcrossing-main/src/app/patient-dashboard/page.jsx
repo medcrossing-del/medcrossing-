@@ -6,7 +6,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBell,
   faUser,
-  faSignOutAlt,
   faBars,
 } from "@fortawesome/free-solid-svg-icons";
 import Vitals from "../../components/Vitals/Vitals";
@@ -144,7 +143,6 @@ const PatientDashboard = () => {
   const [showVitals, setShowVitals] = useState(false);
   const [userData, setUserData] = useState(null);
   const [isGuest, setIsGuest] = useState(false);
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedDoctorId, setSelectedDoctorId] = useState(null);
@@ -399,9 +397,6 @@ const PatientDashboard = () => {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (!event.target.closest(".profile-dropdown-container")) {
-        setShowProfileDropdown(false);
-      }
       // Close sidebar when clicking outside on mobile
       if (
         !event.target.closest(".mobile-sidebar") &&
@@ -1354,126 +1349,22 @@ const PatientDashboard = () => {
                 </div>
               )}
             </div>
-            <div
-              className="profile-dropdown-container"
-              style={{ position: "relative" }}
+            <button
+              type="button"
+              onClick={handleLogoutOrLoginClick}
+              style={{
+                border: "1px solid #8C181B",
+                borderRadius: "8px",
+                padding: "10px 16px",
+                background: "#fff",
+                color: "#8C181B",
+                fontSize: "14px",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
             >
-              <div
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                style={{
-                  background: "rgba(140, 24, 27, 1)",
-
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  transition: "transform 0.2s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "scale(1.05)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "scale(1)";
-                }}
-              >
-                {isDefaultAvatarImage(profileImageSrc) ? (
-                  <InitialsAvatar name={patientDisplayName} size={48} />
-                ) : (
-                  <Image
-                    src={profileImageSrc}
-                    alt="User"
-                    width={48}
-                    height={48}
-                    unoptimized
-                    style={{ borderRadius: "50%" }}
-                  />
-                )}
-              </div>
-
-              {/* Dropdown Menu */}
-              {showProfileDropdown && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "100%",
-                    right: "0",
-                    marginTop: "8px",
-                    backgroundColor: "#ffffff",
-                    borderRadius: "12px",
-                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.15)",
-                    border: "1px solid #e9ecef",
-                    minWidth: "200px",
-                    zIndex: 1000,
-                    overflow: "hidden",
-                  }}
-                >
-                  {/* User Info Section */}
-                  <div
-                    style={{
-                      padding: "16px",
-                      borderBottom: "1px solid #f0f0f0",
-                      backgroundColor: "#fafafa",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontWeight: "600",
-                        color: "#333",
-                        fontSize: "14px",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      {patientDisplayName}
-                    </div>
-                    <div
-                      style={{
-                        color: "#666",
-                        fontSize: "12px",
-                      }}
-                    >
-                      {userData ? userData.email : "Browsing as guest"}
-                    </div>
-                  </div>
-
-                  {/* Logout Button */}
-                  <div style={{ padding: "8px" }}>
-                    <button
-                      onClick={handleLogoutOrLoginClick}
-                      style={{
-                        width: "100%",
-                        padding: "12px 16px",
-                        backgroundColor: "transparent",
-                        border: "none",
-                        borderRadius: "8px",
-                        color: "#dc3545",
-                        fontSize: "14px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "flex-start",
-                        transition: "all 0.2s ease",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = "#f8d7da";
-                        e.currentTarget.style.color = "#721c24";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = "#dc3545";
-                      }}
-                    >
-                      <FontAwesomeIcon
-                        icon={faSignOutAlt}
-                        style={{ marginRight: "8px", fontSize: "14px" }}
-                      />
-                      {isGuest ? "Log In" : "Logout"}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              {isGuest ? "Log In" : "Logout"}
+            </button>
           </div>
         </header>
 

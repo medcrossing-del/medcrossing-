@@ -3,6 +3,15 @@ import sgMail from '@sendgrid/mail';
 // Choose a verified sender address (Single Sender or authenticated domain)
 const FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || 'medcrossing@gmail.com';
 
+const escapeHtml = (value = "") =>
+  String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[character]));
+
 const formatPaymentAmount = (paymentData) => {
   const amount = Number(paymentData.amount || 0);
   const isVipAppointment =
@@ -26,6 +35,73 @@ const formatPaymentAmount = (paymentData) => {
   return `Rs. ${Number(
     Math.round((amount / 100) * 280),
   ).toLocaleString()}`;
+};
+
+export const sendPatientRefundEmail = async ({
+  patient,
+  doctorName,
+  appointmentDate,
+  appointmentTime,
+  grossAmount,
+  feeAmount,
+  refundAmount,
+  currency,
+}) => {
+  if (!process.env.SENDGRID_API_KEY) {
+    console.error("SENDGRID_API_KEY not found in environment variables");
+    return {
+      success: false,
+      error: "SendGrid API key not configured",
+      method: "sendgrid",
+    };
+  }
+
+  const currencyLabel =
+    currency === "PKR" ? "Rs." : currency === "USD" ? "$" : currency;
+  const formatAmount = (amount) =>
+    currency === "PKR"
+      ? Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 })
+      : Number(amount).toFixed(2);
+
+  try {
+    const response = await sgMail.send({
+      to: patient.email,
+      from: FROM_EMAIL,
+      subject: "Appointment cancelled - refund information",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 640px; color: #333; line-height: 1.5;">
+          <h2 style="color: #8C181B;">Your appointment has been cancelled</h2>
+          <p>Dear ${escapeHtml(patient.name || "Patient")},</p>
+          <p>Your appointment with ${escapeHtml(doctorName || "your doctor")} on ${escapeHtml(appointmentDate || "the scheduled date")} at ${escapeHtml(appointmentTime || "the scheduled time")} has been cancelled.</p>
+          <p>MedCrossing will process your refund manually. Please allow up to one week to receive it.</p>
+          <div style="padding: 16px; background: #f8f9fa; border-radius: 8px;">
+            <p><strong>Original payment:</strong> ${escapeHtml(currencyLabel)} ${escapeHtml(formatAmount(grossAmount))}</p>
+            <p><strong>5% service charge deduction:</strong> ${escapeHtml(currencyLabel)} ${escapeHtml(formatAmount(feeAmount))}</p>
+            <p><strong>Expected refund:</strong> ${escapeHtml(currencyLabel)} ${escapeHtml(formatAmount(refundAmount))}</p>
+          </div>
+          <p>The refund has not been initiated automatically. Our team will arrange it through your original payment method.</p>
+          <p>Best regards,<br><strong>MedCrossing Team</strong></p>
+        </div>
+      `,
+    });
+
+    return {
+      success: true,
+      messageId: response[0].headers["x-message-id"],
+      method: "sendgrid",
+      recipient: patient.email,
+    };
+  } catch (error) {
+    console.error("Error sending refund email via SendGrid:", error);
+    if (error.response) {
+      console.error("SendGrid error response:", error.response.body);
+    }
+    return {
+      success: false,
+      error: error.message,
+      method: "sendgrid",
+    };
+  }
 };
 
 // Set SendGrid API key from environment variable

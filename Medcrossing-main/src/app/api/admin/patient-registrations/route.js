@@ -52,7 +52,7 @@ const getAdminServices = () => {
 
 const getPatientNames = (profile, authUser) => {
   const nameParts = String(
-    profile?.fullName || profile?.displayName || authUser.displayName || "",
+    profile?.fullName || profile?.displayName || authUser?.displayName || "",
   )
     .trim()
     .split(/\s+/)
@@ -71,40 +71,33 @@ export async function GET() {
   try {
     if (!(await isAdminAuthenticated())) return unauthorizedResponse();
 
-    const { auth, db } = getAdminServices();
-    const patients = [];
-    let pageToken;
+    const { db } = getAdminServices();
+    const snapshot = await db
+      .collection("users")
+      .where("userType", "==", "patient")
+      .get();
+    const patients = snapshot.docs.map((patientDoc) => {
+      const profile = patientDoc.data();
+      const names = getPatientNames(profile);
+      const createdAt = profile.createdAt;
 
-    do {
-      const result = await auth.listUsers(1000, pageToken);
-      const profileRefs = result.users.map((user) => db.collection("users").doc(user.uid));
-      const profiles = profileRefs.length ? await db.getAll(...profileRefs) : [];
-
-      result.users.forEach((authUser, index) => {
-        const profile = profiles[index]?.exists ? profiles[index].data() : null;
-        if (profile?.userType !== "patient") return;
-        if (!authUser.email) return;
-
-        patients.push({
-          id: authUser.uid,
-          name: getPatientName(profile, authUser),
-          ...getPatientNames(profile, authUser),
-          email: authUser.email,
-          phoneNumber:
-            profile?.phoneNumber ||
-            profile?.fullPhoneNumber ||
-            profile?.phone ||
-            "",
-          emailVerified:
-            typeof profile?.emailVerified === "boolean"
-              ? profile.emailVerified
-              : authUser.emailVerified,
-          createdAt: profile?.createdAt || authUser.metadata.creationTime || null,
-        });
-      });
-
-      pageToken = result.pageToken;
-    } while (pageToken);
+      return {
+        id: patientDoc.id,
+        name: getPatientName(profile),
+        ...names,
+        email: profile.email || "",
+        phoneNumber:
+          profile.phoneNumber ||
+          profile.fullPhoneNumber ||
+          profile.phone ||
+          "",
+        emailVerified: profile.emailVerified === true,
+        createdAt:
+          typeof createdAt?.toDate === "function"
+            ? createdAt.toDate().toISOString()
+            : createdAt || null,
+      };
+    });
 
     patients.sort((a, b) => a.name.localeCompare(b.name));
     return NextResponse.json({

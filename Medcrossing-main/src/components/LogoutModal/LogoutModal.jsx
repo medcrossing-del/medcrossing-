@@ -1,8 +1,5 @@
 "use client";
 import React from "react";
-import Lottie from "lottie-react";
-import logoutAnimation from "../../../public/animations/logout-animation.json";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
   if (!isOpen) return null;
 
@@ -56,49 +53,6 @@ const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
           }}
         />
 
-        {/* Icon container */}
-        <div style={{ marginBottom: "20px" }}>
-          <div
-            style={{
-              width: "80px",
-              height: "80px",
-              margin: "0 auto",
-              backgroundColor: "#fff5f5",
-              borderRadius: "50%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "2px solid #fee2e2",
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            {isLoading ? (
-              <DotLottieReact
-                src="https://lottie.host/a9e7ff34-ba3b-4e06-b8de-f75d34881a2a/zWrhWxRVTU.lottie"
-                style={{
-                  width: "100px",
-                  height: "100px",
-                }}
-                speed="1.2"
-                autoplay
-                loop
-              />
-            ) : (
-              <DotLottieReact
-                src="https://lottie.host/a9e7ff34-ba3b-4e06-b8de-f75d34881a2a/zWrhWxRVTU.lottie"
-                style={{
-                  width: "100px",
-                  height: "100px",
-                }}
-                speed="1.2"
-                autoplay
-                loop
-              />
-            )}
-          </div>
-        </div>
-
         {/* Modal Content */}
         <h3
           style={{
@@ -110,7 +64,7 @@ const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
             lineHeight: "1.3",
           }}
         >
-          {isLoading ? "Signing Out..." : "Confirm Sign Out"}
+          {isLoading ? "Logging Out..." : "Confirm Logout"}
         </h3>
 
         <p
@@ -124,8 +78,8 @@ const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
           }}
         >
           {isLoading
-            ? "Please wait while we securely sign you out..."
-            : "Are you sure you want to sign out? You'll need to log in again to access your account."}
+            ? "Please wait while we securely log you out..."
+            : "Are you sure you want to log out? You'll need to log in again to access your account."}
         </p>
 
         {/* Action Buttons */}
@@ -196,7 +150,6 @@ const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: "8px",
               minWidth: "120px",
             }}
             onMouseEnter={(e) => {
@@ -229,43 +182,10 @@ const LogoutModal = ({ isOpen, onClose, onConfirm, isLoading = false }) => {
                     animation: "spin 1s linear infinite",
                   }}
                 />
-                Signing Out...
+                Logging Out...
               </>
             ) : (
-              <>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <polyline
-                    points="16,17 21,12 16,7"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="21"
-                    y1="12"
-                    x2="9"
-                    y2="12"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                Sign Out
-              </>
+              "Logout"
             )}
           </button>
         </div>

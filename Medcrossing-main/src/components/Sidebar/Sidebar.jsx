@@ -7,7 +7,6 @@ import {
   faCalendarAlt,
   faMedkit,
   faCog,
-  faSignOutAlt,
   faBell,
   faVideo,
   faShoppingCart,
@@ -627,11 +626,7 @@ const Sidebar = ({ activeSection, setActiveSection, isMobile = false, userData =
               transition: "all 0.2s ease",
             }}
           >
-            <FontAwesomeIcon
-              icon={faSignOutAlt}
-              style={{ marginRight: "10px", fontSize: "16px" }}
-            />
-            {userData ? "Log Out" : "Log In"}
+            {userData ? "Logout" : "Log In"}
           </button>
         </div>
       </aside>

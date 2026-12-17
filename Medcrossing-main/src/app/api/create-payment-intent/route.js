@@ -623,7 +623,11 @@ export async function PUT(request) {
           paymentIntentId: resolvedPaymentIntentId,
           transactionId: resolvedPaymentIntentId,
           amount: appointmentData?.amount || appointmentData?.amountPkr || 5000,
+          amountPkr: appointmentData?.amountPkr,
           currency: (appointmentData?.currency || (payment_provider === "payfast_pakistan" ? "PKR" : "usd")).toUpperCase(),
+          consultationFee: appointmentData?.consultationFee,
+          isVipAppointment: appointmentData?.isVipAppointment === true,
+          paymentProvider: payment_provider || "stripe",
           
           // EMAIL STATUS - Always set positive for appointment creation
           emailAttempted: false, // Will be set to true after email attempt

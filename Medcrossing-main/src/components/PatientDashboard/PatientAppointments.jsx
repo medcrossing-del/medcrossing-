@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEllipsisH, faCalendarTimes, faCalendarCheck } from "@fortawesome/free-solid-svg-icons";
 import { getAppointmentsByPatient, getDoctorById, updateAppointmentStatus } from "../../lib/firestore";
+import { auth } from "../../lib/firebase";
 import { useNotifications } from "../../contexts/NotificationContext";
 import { updateExpiredAppointments, getExpiredAppointments } from "../../lib/expiredAppointments";
 import moment from "moment-timezone";
@@ -442,7 +443,30 @@ const PatientAppointments = ({ styles }) => {
       }
 
       // Update appointment status
-      const result = await updateAppointmentStatus(appointmentId, newStatus);
+      let result;
+      if (action === "cancel") {
+        const currentUser = auth.currentUser;
+        if (!currentUser) {
+          throw new Error("Please sign in again before cancelling this appointment.");
+        }
+
+        const token = await currentUser.getIdToken();
+        const response = await fetch("/api/appointments/cancel", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ appointmentId }),
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.error || "Unable to cancel appointment.");
+        }
+        result = payload;
+      } else {
+        result = await updateAppointmentStatus(appointmentId, newStatus);
+      }
 
       if (result.success) {
         // Update local state
@@ -454,10 +478,21 @@ const PatientAppointments = ({ styles }) => {
           )
         );
 
-        showSuccess(
-          'Appointment Updated',
-          `Appointment ${action === 'cancel' ? 'cancelled' : 'updated'} successfully!`
-        );
+        if (action === "cancel" && result.refundEmailError) {
+          showError("Appointment Cancelled", result.refundEmailError);
+        } else if (action === "cancel" && result.refundNotApplicable) {
+          showSuccess(
+            "Appointment Cancelled",
+            "The appointment was cancelled. No payment was recorded, so no refund email was needed.",
+          );
+        } else {
+          showSuccess(
+            action === "cancel" ? "Appointment Cancelled" : "Appointment Updated",
+            action === "cancel"
+              ? "Your cancellation is recorded. The refund email includes the expected refund amount and processing time."
+              : "Appointment updated successfully!",
+          );
+        }
       } else {
         showError(
           'Update Failed',

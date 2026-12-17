@@ -8,7 +8,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBell,
   faUser,
-  faSignOutAlt,
   faEllipsisV,
 } from "@fortawesome/free-solid-svg-icons";
 import DoctorSidebar from "../../components/DoctorSidebar/DoctorSidebar";
@@ -38,7 +37,6 @@ const DoctorDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [showAIChat, setShowAIChat] = useState(false);
   const { notify } = useNotification();
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notificationCount, setNotificationCount] = useState(0);
@@ -190,9 +188,6 @@ const DoctorDashboard = () => {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (!event.target.closest(".profile-dropdown-container")) {
-        setShowProfileDropdown(false);
-      }
       // Close sidebar when clicking outside on mobile
       if (
         !event.target.closest(".mobile-sidebar") &&
@@ -610,122 +605,22 @@ const DoctorDashboard = () => {
                 </span>
               )}
             </div>
-            <div
-              className="profile-dropdown-container"
-              style={{ position: "relative" }}
+            <button
+              type="button"
+              onClick={handleLogoutClick}
+              style={{
+                border: "1px solid #8C181B",
+                borderRadius: "8px",
+                padding: "10px 16px",
+                background: "#fff",
+                color: "#8C181B",
+                fontSize: "14px",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
             >
-              <div
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                style={{
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  transition: "transform 0.2s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "scale(1.05)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "scale(1)";
-                }}
-              >
-                <Image
-                  src={userData?.profileImage || "/images/profileavatar.svg"}
-                  alt="User"
-                  width={48}
-                  height={48}
-                  style={{ borderRadius: "50%" }}
-                />
-              </div>
-
-              {/* Dropdown Menu */}
-              {showProfileDropdown && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "100%",
-                    right: "0",
-                    marginTop: "8px",
-                    backgroundColor: "#ffffff",
-                    borderRadius: "12px",
-                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.15)",
-                    border: "1px solid #e9ecef",
-                    minWidth: "200px",
-                    zIndex: 1000,
-                    overflow: "hidden",
-                  }}
-                >
-                  {/* User Info Section */}
-                  <div
-                    style={{
-                      padding: "16px",
-                      borderBottom: "1px solid #f0f0f0",
-                      backgroundColor: "#fafafa",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontWeight: "600",
-                        color: "#333",
-                        fontSize: "14px",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Dr.{" "}
-                      {userData
-                        ? `${userData.firstName} ${userData.lastName}`
-                        : "John Smith"}
-                    </div>
-                    <div
-                      style={{
-                        color: "#666",
-                        fontSize: "12px",
-                      }}
-                    >
-                      {userData ? userData.email : "doctor@medcrossing.com"}
-                    </div>
-                  </div>
-
-                  {/* Logout Button */}
-                  <div style={{ padding: "8px" }}>
-                    <button
-                      onClick={handleLogoutClick}
-                      style={{
-                        width: "100%",
-                        padding: "12px 16px",
-                        backgroundColor: "transparent",
-                        border: "none",
-                        borderRadius: "8px",
-                        color: "#dc3545",
-                        fontSize: "14px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "flex-start",
-                        transition: "all 0.2s ease",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = "#f8d7da";
-                        e.currentTarget.style.color = "#721c24";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = "#dc3545";
-                      }}
-                    >
-                      <FontAwesomeIcon
-                        icon={faSignOutAlt}
-                        style={{ marginRight: "8px", fontSize: "14px" }}
-                      />
-                      Logout
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              Logout
+            </button>
           </div>
 
           {/* Mobile Header - Only Notification and Profile */}
@@ -797,109 +692,22 @@ const DoctorDashboard = () => {
                 </span>
               )}
             </div>
-            <div
-              className="profile-dropdown-container"
-              style={{ position: "relative" }}
+            <button
+              type="button"
+              onClick={handleLogoutClick}
+              style={{
+                border: "1px solid #8C181B",
+                borderRadius: "8px",
+                padding: "10px 16px",
+                background: "#fff",
+                color: "#8C181B",
+                fontSize: "14px",
+                fontWeight: "600",
+                cursor: "pointer",
+              }}
             >
-              <div
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                style={{
-                  background: "rgba(140, 24, 27, 1)",
-                  padding: "6px",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  transition: "transform 0.2s ease",
-                  width: "45px",
-                  height: "45px",
-                }}
-              >
-                <Image
-                  src={userData?.profileImage || "/images/profileavatar.svg"}
-                  alt="User"
-                  width={35}
-                  height={35}
-                  style={{ borderRadius: "50%" }}
-                />
-              </div>
-
-              {/* Mobile Dropdown Menu */}
-              {showProfileDropdown && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "100%",
-                    right: "0",
-                    marginTop: "8px",
-                    backgroundColor: "#ffffff",
-                    borderRadius: "12px",
-                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.15)",
-                    border: "1px solid #e9ecef",
-                    minWidth: "200px",
-                    zIndex: 1000,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      padding: "16px",
-                      borderBottom: "1px solid #f0f0f0",
-                      backgroundColor: "#fafafa",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontWeight: "600",
-                        color: "#333",
-                        fontSize: "14px",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Dr.{" "}
-                      {userData
-                        ? `${userData.firstName} ${userData.lastName}`
-                        : "John Smith"}
-                    </div>
-                    <div
-                      style={{
-                        color: "#666",
-                        fontSize: "12px",
-                      }}
-                    >
-                      {userData ? userData.email : "doctor@medcrossing.com"}
-                    </div>
-                  </div>
-                  <div style={{ padding: "8px" }}>
-                    <button
-                      onClick={handleLogoutClick}
-                      style={{
-                        width: "100%",
-                        padding: "12px 16px",
-                        backgroundColor: "transparent",
-                        border: "none",
-                        borderRadius: "8px",
-                        color: "#dc3545",
-                        fontSize: "14px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "flex-start",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <FontAwesomeIcon
-                        icon={faSignOutAlt}
-                        style={{ marginRight: "8px", fontSize: "14px" }}
-                      />
-                      Logout
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              Logout
+            </button>
           </div>
         </header>
 

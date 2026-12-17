@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faSignOutAlt,
   faUserMd,
   faUsers,
   faCalendarAlt,
@@ -130,7 +129,6 @@ export default function AdminDashboard() {
   const [updateLoading, setUpdateLoading] = useState(null); // Change to track specific doctor ID
   const [cleanupLoading, setCleanupLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [adminData, setAdminData] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showVipForm, setShowVipForm] = useState(false); // State to control VIP form visibility
@@ -232,9 +230,6 @@ export default function AdminDashboard() {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (!event.target.closest(".profile-dropdown-container")) {
-        setShowProfileDropdown(false);
-      }
       // Close sidebar when clicking outside on mobile
       if (
         !event.target.closest(".mobile-sidebar") &&
@@ -319,7 +314,9 @@ export default function AdminDashboard() {
     setPatientsLoading(true);
     setPatientsError("");
     try {
-      const response = await fetch("/api/admin/patient-registrations");
+      const response = await fetch("/api/admin/patient-registrations", {
+        cache: "no-store",
+      });
       const result = await response.json();
       if (!response.ok || !result.success) {
         throw new Error(result.error || "Unable to load patient registrations.");
@@ -467,8 +464,8 @@ export default function AdminDashboard() {
     const search = patientSearch.trim().toLowerCase();
     return (
       !search ||
-      patient.name.toLowerCase().includes(search) ||
-      patient.email.toLowerCase().includes(search)
+      String(patient.name || "").toLowerCase().includes(search) ||
+      String(patient.email || "").toLowerCase().includes(search)
     );
   });
   const verifiedPatientCount = patients.filter(
@@ -1534,47 +1531,13 @@ export default function AdminDashboard() {
           </div>
 
           <div className="header-profile">
-            <div
-              className="profile-dropdown-container"
-              style={{ position: "relative" }}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="logout-btn"
             >
-              <div
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                className="profile-avatar"
-                style={{
-                  background: "#1a1a2e",
-                  padding: "6px",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                }}
-              >
-                <Image
-                  src="/images/profileavatar.svg"
-                  alt="Admin"
-                  width={42}
-                  height={42}
-                  style={{ borderRadius: "50%" }}
-                />
-              </div>
-
-              {showProfileDropdown && (
-                <div className="profile-dropdown">
-                  <div className="dropdown-info">
-                    <div className="dropdown-name">Admin Panel</div>
-                    <div className="dropdown-email">{adminData ? adminData.email : "admin@medcrossing.com"}</div>
-                  </div>
-                  <div className="dropdown-actions">
-                    <button onClick={handleLogout} className="logout-btn">
-                      <FontAwesomeIcon icon={faSignOutAlt} />
-                      Logout
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              Logout
+            </button>
           </div>
         </header>
 
@@ -1612,12 +1575,30 @@ export default function AdminDashboard() {
                 </button>
               </div>
 
-              <div className="stat-card stat-total">
+              <div
+                className="stat-card stat-total"
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  setActiveSection("patients");
+                  loadPatients();
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setActiveSection("patients");
+                    loadPatients();
+                  }
+                }}
+              >
                 <div className="stat-icon-wrapper">
                   <FontAwesomeIcon icon={faUser} />
                 </div>
                 <div className="stat-number">{patientCount}</div>
                 <div className="stat-label">Registered Patients</div>
+                <span className="stat-action">
+                  View Patients →
+                </span>
               </div>
 
               <div className="stat-card stat-medical" onClick={() => { setActiveSection("doctors"); setDoctorFilter("medical"); }}>
